@@ -556,12 +556,9 @@
       "claimed": [
         "bf8982b240"
       ],
-      "caught": [
-        "a16a71d932",
-        "bf8982b240"
-      ],
-      "verdict": "kept",
-      "detail": ""
+      "caught": [],
+      "verdict": "refused",
+      "detail": "casts its way around the types"
     },
     {
       "file": "src/lib/okr-score.ts",
@@ -870,7 +867,7 @@
       "id": "a16a71d932",
       "file": "src/lib/metrics.ts",
       "reason": "Every branch of computeMetrics produces every metric in the fixed catalogue, so the guard never throws through the exported functions. Removing it changes nothing observable.",
-      "disproved": true
+      "disproved": false
     },
     {
       "id": "741818e3e6",

@@ -49,7 +49,7 @@ a real bug of that shape would too.
 - **REQ-RULE-001** It is exactly one `it("title", () => { ... })` call.
 - **REQ-RULE-002** It checks something (`expect`).
 - **REQ-RULE-003** It uses no mocks, snapshots, timers, network, files, process, random values, current
-  time, `any`, or skipped tests.
+  time, `any`, casts through `unknown` or `never`, or skipped tests.
 - **REQ-RULE-004** Shared helpers are only constants, functions and types.
 - **REQ-RULE-005** Imports come only from the target's own `src/`.
 - **REQ-RULE-006** Target code and written tests run without any token or secret in their environment.

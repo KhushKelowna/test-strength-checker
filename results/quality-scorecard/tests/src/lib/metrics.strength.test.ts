@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 import { computeMetrics, isFixTitle, type MetricValue, redPeriods } from "./metrics.ts";
 import { type CiRunFact, type PullRequestFact, type RepoFacts, type Snapshot } from "./snapshot.ts";
 import { snapshotFixture } from "../test/fixtures.ts";
-import { METRICS } from "./catalog.ts";
 
 describe("metrics.ts: changes that used to slip by", () => {
   function mkPr(number: number, mergedAt: string, title = "feat: x"): PullRequestFact {
@@ -273,15 +272,5 @@ describe("metrics.ts: changes that used to slip by (second look)", () => {
     const m = gapCalc(s);
     expect(m["hours-saved"]?.note).toBe("automation repo not collected");
     expect(m["test-roi"]?.note).toBe("automation repo not collected");
-  });
-
-  it("a catalogued metric that is not computed is reported by name", () => {
-    const catalogue = METRICS as unknown as { id: string }[];
-    catalogue.push({ id: "made-up-metric" });
-    try {
-      expect(() => gapCalc(gapSnap("2026-W51", [gapRepo("app")]))).toThrow("metric made-up-metric was not computed");
-    } finally {
-      catalogue.pop();
-    }
   });
 });
