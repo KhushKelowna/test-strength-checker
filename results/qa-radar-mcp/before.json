@@ -1,0 +1,789 @@
+{
+  "target": "qa-radar-mcp",
+  "commit": "82ca62d0fdfbd23d51c50aadfd8f23fb94677e43",
+  "totals": {
+    "caught": 505,
+    "slipped": 46,
+    "invalid": 0
+  },
+  "files": {
+    "src/lib/bug-report.ts": {
+      "caught": 106,
+      "slipped": 8,
+      "invalid": 0
+    },
+    "src/lib/bug-schemas.ts": {
+      "caught": 50,
+      "slipped": 1,
+      "invalid": 0
+    },
+    "src/lib/config.ts": {
+      "caught": 46,
+      "slipped": 4,
+      "invalid": 0
+    },
+    "src/lib/format.ts": {
+      "caught": 140,
+      "slipped": 8,
+      "invalid": 0
+    },
+    "src/lib/inputs.ts": {
+      "caught": 12,
+      "slipped": 3,
+      "invalid": 0
+    },
+    "src/lib/radar-schemas.ts": {
+      "caught": 10,
+      "slipped": 0,
+      "invalid": 0
+    },
+    "src/lib/similarity.ts": {
+      "caught": 130,
+      "slipped": 15,
+      "invalid": 0
+    },
+    "src/lib/triage.ts": {
+      "caught": 11,
+      "slipped": 7,
+      "invalid": 0
+    }
+  },
+  "slipped": [
+    {
+      "id": "84c90063c2",
+      "file": "src/lib/bug-report.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 11,
+        "column": 15
+      },
+      "end": {
+        "line": 11,
+        "column": 38
+      },
+      "replacement": "text.length >= MAX_QUOTE",
+      "original": "text.length > MAX_QUOTE",
+      "covered": true
+    },
+    {
+      "id": "98d060943b",
+      "file": "src/lib/bug-report.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 63,
+        "column": 15
+      },
+      "end": {
+        "line": 63,
+        "column": 42
+      },
+      "replacement": "flips.length >= MAX_EVIDENCE",
+      "original": "flips.length > MAX_EVIDENCE",
+      "covered": true
+    },
+    {
+      "id": "5cef70502f",
+      "file": "src/lib/config.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 25,
+        "column": 43
+      },
+      "end": {
+        "line": 25,
+        "column": 64
+      },
+      "replacement": "true",
+      "original": "bugFile === undefined",
+      "covered": true
+    },
+    {
+      "id": "c52a153f45",
+      "file": "src/lib/config.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 38,
+        "column": 35
+      },
+      "end": {
+        "line": 38,
+        "column": 60
+      },
+      "replacement": "true",
+      "original": "url.protocol !== \"https:\"",
+      "covered": true
+    },
+    {
+      "id": "4db71cc9d1",
+      "file": "src/lib/format.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 33,
+        "column": 27
+      },
+      "end": {
+        "line": 33,
+        "column": 67
+      },
+      "replacement": "false",
+      "original": "options.includeUnscored || options.label",
+      "covered": true
+    },
+    {
+      "id": "d573b9f06c",
+      "file": "src/lib/format.ts",
+      "kind": "LogicalOperator",
+      "start": {
+        "line": 33,
+        "column": 27
+      },
+      "end": {
+        "line": 33,
+        "column": 67
+      },
+      "replacement": "options.includeUnscored && options.label",
+      "original": "options.includeUnscored || options.label",
+      "covered": true
+    },
+    {
+      "id": "b243202ed3",
+      "file": "src/lib/format.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 61,
+        "column": 9
+      },
+      "end": {
+        "line": 61,
+        "column": 63
+      },
+      "replacement": "false",
+      "original": "entry.status !== \"passed\" && entry.status !== \"failed\"",
+      "covered": true
+    },
+    {
+      "id": "a4cbe84c21",
+      "file": "src/lib/format.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 69,
+        "column": 9
+      },
+      "end": {
+        "line": 69,
+        "column": 34
+      },
+      "replacement": "entry.status !== \"passed\"",
+      "original": "entry.status === \"passed\"",
+      "covered": true
+    },
+    {
+      "id": "b8fa0d8fb8",
+      "file": "src/lib/format.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 71,
+        "column": 9
+      },
+      "end": {
+        "line": 71,
+        "column": 43
+      },
+      "replacement": "true",
+      "original": "entry.startedAt > commit.lastRunAt",
+      "covered": true
+    },
+    {
+      "id": "dbc72450e8",
+      "file": "src/lib/format.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 71,
+        "column": 9
+      },
+      "end": {
+        "line": 71,
+        "column": 43
+      },
+      "replacement": "entry.startedAt >= commit.lastRunAt",
+      "original": "entry.startedAt > commit.lastRunAt",
+      "covered": true
+    },
+    {
+      "id": "1fdf423f12",
+      "file": "src/lib/format.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 138,
+        "column": 9
+      },
+      "end": {
+        "line": 138,
+        "column": 23
+      },
+      "replacement": "true",
+      "original": "failure.runUrl",
+      "covered": true
+    },
+    {
+      "id": "0fe5babc1a",
+      "file": "src/lib/similarity.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 79,
+        "column": 9
+      },
+      "end": {
+        "line": 79,
+        "column": 25
+      },
+      "replacement": "true",
+      "original": "!names.has(term)",
+      "covered": true
+    },
+    {
+      "id": "b302270411",
+      "file": "src/lib/similarity.ts",
+      "kind": "ArithmeticOperator",
+      "start": {
+        "line": 128,
+        "column": 42
+      },
+      "end": {
+        "line": 128,
+        "column": 96
+      },
+      "replacement": "(total + 1) * ((documentFrequency.get(term) ?? 0) + 1)",
+      "original": "(total + 1) / ((documentFrequency.get(term) ?? 0) + 1)",
+      "covered": true
+    },
+    {
+      "id": "c93b258b3d",
+      "file": "src/lib/similarity.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 142,
+        "column": 7
+      },
+      "end": {
+        "line": 142,
+        "column": 22
+      },
+      "replacement": "false",
+      "original": "queryNorm === 0",
+      "covered": true
+    },
+    {
+      "id": "6576007bb6",
+      "file": "src/lib/similarity.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 149,
+        "column": 9
+      },
+      "end": {
+        "line": 149,
+        "column": 22
+      },
+      "replacement": "false",
+      "original": "bugNorm === 0",
+      "covered": true
+    },
+    {
+      "id": "0ef67ddc05",
+      "file": "src/lib/similarity.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 149,
+        "column": 9
+      },
+      "end": {
+        "line": 149,
+        "column": 30
+      },
+      "replacement": "false",
+      "original": "bugNorm === 0 || !bug",
+      "covered": true
+    },
+    {
+      "id": "20b3b4860d",
+      "file": "src/lib/similarity.ts",
+      "kind": "LogicalOperator",
+      "start": {
+        "line": 149,
+        "column": 9
+      },
+      "end": {
+        "line": 149,
+        "column": 30
+      },
+      "replacement": "bugNorm === 0 && !bug",
+      "original": "bugNorm === 0 || !bug",
+      "covered": true
+    },
+    {
+      "id": "40d1a9499a",
+      "file": "src/lib/bug-report.ts",
+      "kind": "ArrayDeclaration",
+      "start": {
+        "line": 48,
+        "column": 53
+      },
+      "end": {
+        "line": 48,
+        "column": 55
+      },
+      "replacement": "[\"Stryker was here\"]",
+      "original": "[]",
+      "covered": false
+    },
+    {
+      "id": "835f68a8f7",
+      "file": "src/lib/config.ts",
+      "kind": "Regex",
+      "start": {
+        "line": 41,
+        "column": 24
+      },
+      "end": {
+        "line": 41,
+        "column": 30
+      },
+      "replacement": "/\\/$/",
+      "original": "/\\/+$/",
+      "covered": true
+    },
+    {
+      "id": "e7d2ece968",
+      "file": "src/lib/similarity.ts",
+      "kind": "Regex",
+      "start": {
+        "line": 44,
+        "column": 71
+      },
+      "end": {
+        "line": 44,
+        "column": 84
+      },
+      "replacement": "/(ss|us|is)/",
+      "original": "/(ss|us|is)$/",
+      "covered": true
+    },
+    {
+      "id": "e44145f632",
+      "file": "src/lib/similarity.ts",
+      "kind": "Regex",
+      "start": {
+        "line": 55,
+        "column": 12
+      },
+      "end": {
+        "line": 55,
+        "column": 24
+      },
+      "replacement": "/[^a-z0-9]/",
+      "original": "/[^a-z0-9]+/",
+      "covered": true
+    },
+    {
+      "id": "a25ab8cf21",
+      "file": "src/lib/similarity.ts",
+      "kind": "BlockStatement",
+      "start": {
+        "line": 124,
+        "column": 39
+      },
+      "end": {
+        "line": 126,
+        "column": 4
+      },
+      "replacement": "{}",
+      "original": "{\n    for (const term of bugCounts.keys()) documentFrequency.set(term, (documentFrequency.get(term) ?? 0) + 1);\n  }",
+      "covered": true
+    },
+    {
+      "id": "13a2a289df",
+      "file": "src/lib/similarity.ts",
+      "kind": "ArrayDeclaration",
+      "start": {
+        "line": 142,
+        "column": 31
+      },
+      "end": {
+        "line": 142,
+        "column": 33
+      },
+      "replacement": "[\"Stryker was here\"]",
+      "original": "[]",
+      "covered": true
+    },
+    {
+      "id": "6b3c86574b",
+      "file": "src/lib/similarity.ts",
+      "kind": "ArrayDeclaration",
+      "start": {
+        "line": 145,
+        "column": 28
+      },
+      "end": {
+        "line": 145,
+        "column": 30
+      },
+      "replacement": "[\"Stryker was here\"]",
+      "original": "[]",
+      "covered": true
+    },
+    {
+      "id": "98f91e0776",
+      "file": "src/lib/similarity.ts",
+      "kind": "ArrayDeclaration",
+      "start": {
+        "line": 150,
+        "column": 47
+      },
+      "end": {
+        "line": 150,
+        "column": 49
+      },
+      "replacement": "[\"Stryker was here\"]",
+      "original": "[]",
+      "covered": true
+    },
+    {
+      "id": "097c3b2a77",
+      "file": "src/lib/bug-report.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 26,
+        "column": 44
+      },
+      "end": {
+        "line": 26,
+        "column": 46
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "\"\"",
+      "covered": true
+    },
+    {
+      "id": "ca056b63ed",
+      "file": "src/lib/bug-report.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 69,
+        "column": 134
+      },
+      "end": {
+        "line": 69,
+        "column": 136
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "\"\"",
+      "covered": false
+    },
+    {
+      "id": "d9c4aa0fe9",
+      "file": "src/lib/bug-report.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 71,
+        "column": 38
+      },
+      "end": {
+        "line": 71,
+        "column": 52
+      },
+      "replacement": "\"\"",
+      "original": "\"(no message)\"",
+      "covered": false
+    },
+    {
+      "id": "6bfa174082",
+      "file": "src/lib/bug-report.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 110,
+        "column": 76
+      },
+      "end": {
+        "line": 110,
+        "column": 80
+      },
+      "replacement": "\"\"",
+      "original": "\", \"",
+      "covered": true
+    },
+    {
+      "id": "da712bba77",
+      "file": "src/lib/bug-report.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 117,
+        "column": 73
+      },
+      "end": {
+        "line": 117,
+        "column": 77
+      },
+      "replacement": "\"\"",
+      "original": "\"\\n\"",
+      "covered": true
+    },
+    {
+      "id": "b48636a1f1",
+      "file": "src/lib/bug-schemas.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 31,
+        "column": 57
+      },
+      "end": {
+        "line": 31,
+        "column": 129
+      },
+      "replacement": "\"\"",
+      "original": "\"A repository is owner/name, for example KhushKelowna/flaky-test-radar.\"",
+      "covered": true
+    },
+    {
+      "id": "059aebdf17",
+      "file": "src/lib/config.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 38,
+        "column": 52
+      },
+      "end": {
+        "line": 38,
+        "column": 60
+      },
+      "replacement": "\"\"",
+      "original": "\"https:\"",
+      "covered": true
+    },
+    {
+      "id": "7fbb42a613",
+      "file": "src/lib/format.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 136,
+        "column": 105
+      },
+      "end": {
+        "line": 136,
+        "column": 119
+      },
+      "replacement": "\"\"",
+      "original": "\"(no message)\"",
+      "covered": false
+    },
+    {
+      "id": "4c844bc62a",
+      "file": "src/lib/inputs.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 7,
+        "column": 40
+      },
+      "end": {
+        "line": 7,
+        "column": 98
+      },
+      "replacement": "\"\"",
+      "original": "\"A project slug is lowercase letters, digits and hyphens.\"",
+      "covered": true
+    },
+    {
+      "id": "e31825e4a6",
+      "file": "src/lib/inputs.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 8,
+        "column": 13
+      },
+      "end": {
+        "line": 8,
+        "column": 83
+      },
+      "replacement": "\"\"",
+      "original": "\"Project slug, for example demo-shop. Call list_projects to see them.\"",
+      "covered": true
+    },
+    {
+      "id": "3bd34c5cba",
+      "file": "src/lib/inputs.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 13,
+        "column": 13
+      },
+      "end": {
+        "line": 13,
+        "column": 45
+      },
+      "replacement": "\"\"",
+      "original": "\"Test ID from list_flaky_tests.\"",
+      "covered": true
+    },
+    {
+      "id": "32a52377aa",
+      "file": "src/lib/similarity.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 36,
+        "column": 5
+      },
+      "end": {
+        "line": 36,
+        "column": 108
+      },
+      "replacement": "\"\"",
+      "original": "\"them then there these they this those through to too under until up very was we were what when where \"",
+      "covered": true
+    },
+    {
+      "id": "037bf3cf5d",
+      "file": "src/lib/similarity.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 37,
+        "column": 5
+      },
+      "end": {
+        "line": 37,
+        "column": 99
+      },
+      "replacement": "\"\"",
+      "original": "\"which while who whom why will with would you your yours instead even still usually sometimes\"",
+      "covered": true
+    },
+    {
+      "id": "65ecc4caf1",
+      "file": "src/lib/similarity.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 106,
+        "column": 52
+      },
+      "end": {
+        "line": 106,
+        "column": 54
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "\"\"",
+      "covered": true
+    },
+    {
+      "id": "184ccc6a49",
+      "file": "src/lib/triage.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 7,
+        "column": 55
+      },
+      "end": {
+        "line": 7,
+        "column": 57
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "\"\"",
+      "covered": true
+    },
+    {
+      "id": "43cc1e0a47",
+      "file": "src/lib/triage.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 10,
+        "column": 5
+      },
+      "end": {
+        "line": 10,
+        "column": 7
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "\"\"",
+      "covered": true
+    },
+    {
+      "id": "bc1904db40",
+      "file": "src/lib/triage.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 12,
+        "column": 5
+      },
+      "end": {
+        "line": 12,
+        "column": 50
+      },
+      "replacement": "\"\"",
+      "original": "\"   If no test has a score, say so and stop.\"",
+      "covered": true
+    },
+    {
+      "id": "f98968eed7",
+      "file": "src/lib/triage.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 14,
+        "column": 5
+      },
+      "end": {
+        "line": 14,
+        "column": 103
+      },
+      "replacement": "\"\"",
+      "original": "\"   commits flipped, whether the flips are recent, and what the latest failure message points to.\"",
+      "covered": true
+    },
+    {
+      "id": "358d5ed072",
+      "file": "src/lib/triage.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 16,
+        "column": 5
+      },
+      "end": {
+        "line": 16,
+        "column": 109
+      },
+      "replacement": "\"\"",
+      "original": "\"   If there is a likely duplicate, stop there: link it and say what new evidence could be added to it.\"",
+      "covered": true
+    },
+    {
+      "id": "0ee00f3f61",
+      "file": "src/lib/triage.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 18,
+        "column": 5
+      },
+      "end": {
+        "line": 18,
+        "column": 7
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "\"\"",
+      "covered": true
+    },
+    {
+      "id": "d5847b00f8",
+      "file": "src/lib/triage.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 20,
+        "column": 10
+      },
+      "end": {
+        "line": 20,
+        "column": 14
+      },
+      "replacement": "\"\"",
+      "original": "\"\\n\"",
+      "covered": true
+    }
+  ]
+}

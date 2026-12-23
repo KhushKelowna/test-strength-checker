@@ -1,0 +1,944 @@
+{
+  "target": "flaky-test-radar",
+  "commit": "ac0772bd7ab6281a47c2978cf231aae1ed45c413",
+  "totals": {
+    "caught": 280,
+    "slipped": 56,
+    "invalid": 9
+  },
+  "files": {
+    "src/lib/flaky-score.ts": {
+      "caught": 61,
+      "slipped": 3,
+      "invalid": 0
+    },
+    "src/lib/parsers/junit.ts": {
+      "caught": 74,
+      "slipped": 25,
+      "invalid": 4
+    },
+    "src/lib/parsers/playwright.ts": {
+      "caught": 40,
+      "slipped": 14,
+      "invalid": 3
+    },
+    "src/lib/parsers/types.ts": {
+      "caught": 13,
+      "slipped": 8,
+      "invalid": 0
+    },
+    "src/lib/pass-rate.ts": {
+      "caught": 49,
+      "slipped": 0,
+      "invalid": 0
+    },
+    "src/lib/ranking.ts": {
+      "caught": 18,
+      "slipped": 6,
+      "invalid": 2
+    },
+    "src/lib/score-label.ts": {
+      "caught": 25,
+      "slipped": 0,
+      "invalid": 0
+    }
+  },
+  "slipped": [
+    {
+      "id": "8fce1a172f",
+      "file": "src/lib/flaky-score.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 39,
+        "column": 36
+      },
+      "end": {
+        "line": 39,
+        "column": 53
+      },
+      "replacement": "startedMs >= nowMs",
+      "original": "startedMs > nowMs",
+      "covered": true
+    },
+    {
+      "id": "59aaa209e0",
+      "file": "src/lib/flaky-score.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 44,
+        "column": 9
+      },
+      "end": {
+        "line": 44,
+        "column": 35
+      },
+      "replacement": "result.status !== \"passed\"",
+      "original": "result.status === \"passed\"",
+      "covered": true
+    },
+    {
+      "id": "52af60fc33",
+      "file": "src/lib/flaky-score.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 57,
+        "column": 20
+      },
+      "end": {
+        "line": 57,
+        "column": 48
+      },
+      "replacement": "commit.latest > recentStart",
+      "original": "commit.latest >= recentStart",
+      "covered": true
+    },
+    {
+      "id": "580d48b80f",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "BooleanLiteral",
+      "start": {
+        "line": 12,
+        "column": 18
+      },
+      "end": {
+        "line": 12,
+        "column": 23
+      },
+      "replacement": "true",
+      "original": "false",
+      "covered": true
+    },
+    {
+      "id": "4945b9c204",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 22,
+        "column": 10
+      },
+      "end": {
+        "line": 22,
+        "column": 35
+      },
+      "replacement": "true",
+      "original": "typeof value === \"string\"",
+      "covered": true
+    },
+    {
+      "id": "5f8f89b897",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "LogicalOperator",
+      "start": {
+        "line": 22,
+        "column": 10
+      },
+      "end": {
+        "line": 22,
+        "column": 51
+      },
+      "replacement": "typeof value === \"string\" || value !== \"\"",
+      "original": "typeof value === \"string\" && value !== \"\"",
+      "covered": true
+    },
+    {
+      "id": "c81eaf6013",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 22,
+        "column": 10
+      },
+      "end": {
+        "line": 22,
+        "column": 51
+      },
+      "replacement": "true",
+      "original": "typeof value === \"string\" && value !== \"\"",
+      "covered": true
+    },
+    {
+      "id": "243c3bf183",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 22,
+        "column": 39
+      },
+      "end": {
+        "line": 22,
+        "column": 51
+      },
+      "replacement": "true",
+      "original": "value !== \"\"",
+      "covered": true
+    },
+    {
+      "id": "d2e236f02d",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "LogicalOperator",
+      "start": {
+        "line": 28,
+        "column": 7
+      },
+      "end": {
+        "line": 28,
+        "column": 45
+      },
+      "replacement": "element || typeof element === \"object\"",
+      "original": "element && typeof element === \"object\"",
+      "covered": true
+    },
+    {
+      "id": "f1f7f3c68f",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 28,
+        "column": 7
+      },
+      "end": {
+        "line": 28,
+        "column": 45
+      },
+      "replacement": "true",
+      "original": "element && typeof element === \"object\"",
+      "covered": true
+    },
+    {
+      "id": "f2c0c7dfec",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 28,
+        "column": 18
+      },
+      "end": {
+        "line": 28,
+        "column": 45
+      },
+      "replacement": "true",
+      "original": "typeof element === \"object\"",
+      "covered": true
+    },
+    {
+      "id": "3b38c5e416",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 31,
+        "column": 50
+      },
+      "end": {
+        "line": 31,
+        "column": 74
+      },
+      "replacement": "typeof text !== \"string\"",
+      "original": "typeof text === \"string\"",
+      "covered": false
+    },
+    {
+      "id": "6900b0a905",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 31,
+        "column": 50
+      },
+      "end": {
+        "line": 31,
+        "column": 74
+      },
+      "replacement": "false",
+      "original": "typeof text === \"string\"",
+      "covered": false
+    },
+    {
+      "id": "9a3ad943a9",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 31,
+        "column": 50
+      },
+      "end": {
+        "line": 31,
+        "column": 74
+      },
+      "replacement": "true",
+      "original": "typeof text === \"string\"",
+      "covered": false
+    },
+    {
+      "id": "120350187e",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 37,
+        "column": 7
+      },
+      "end": {
+        "line": 37,
+        "column": 25
+      },
+      "replacement": "false",
+      "original": "time === undefined",
+      "covered": true
+    },
+    {
+      "id": "ab0e1208db",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "LogicalOperator",
+      "start": {
+        "line": 39,
+        "column": 10
+      },
+      "end": {
+        "line": 39,
+        "column": 50
+      },
+      "replacement": "Number.isFinite(seconds) || seconds >= 0",
+      "original": "Number.isFinite(seconds) && seconds >= 0",
+      "covered": true
+    },
+    {
+      "id": "fd3ac56544",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 39,
+        "column": 10
+      },
+      "end": {
+        "line": 39,
+        "column": 50
+      },
+      "replacement": "true",
+      "original": "Number.isFinite(seconds) && seconds >= 0",
+      "covered": true
+    },
+    {
+      "id": "6bbab39b15",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 39,
+        "column": 38
+      },
+      "end": {
+        "line": 39,
+        "column": 50
+      },
+      "replacement": "true",
+      "original": "seconds >= 0",
+      "covered": true
+    },
+    {
+      "id": "7958fc3791",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 39,
+        "column": 38
+      },
+      "end": {
+        "line": 39,
+        "column": 50
+      },
+      "replacement": "seconds > 0",
+      "original": "seconds >= 0",
+      "covered": true
+    },
+    {
+      "id": "7cff010528",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 55,
+        "column": 23
+      },
+      "end": {
+        "line": 55,
+        "column": 42
+      },
+      "replacement": "failures.length >= 0",
+      "original": "failures.length > 0",
+      "covered": true
+    },
+    {
+      "id": "81e6f0e351",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 55,
+        "column": 23
+      },
+      "end": {
+        "line": 55,
+        "column": 42
+      },
+      "replacement": "true",
+      "original": "failures.length > 0",
+      "covered": true
+    },
+    {
+      "id": "c29877948d",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "LogicalOperator",
+      "start": {
+        "line": 70,
+        "column": 7
+      },
+      "end": {
+        "line": 70,
+        "column": 59
+      },
+      "replacement": "doc.testsuites || typeof doc.testsuites === \"object\"",
+      "original": "doc.testsuites && typeof doc.testsuites === \"object\"",
+      "covered": true
+    },
+    {
+      "id": "50f9f729c9",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 70,
+        "column": 25
+      },
+      "end": {
+        "line": 70,
+        "column": 59
+      },
+      "replacement": "true",
+      "original": "typeof doc.testsuites === \"object\"",
+      "covered": true
+    },
+    {
+      "id": "231aa7ed14",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 52,
+        "column": 13
+      },
+      "end": {
+        "line": 52,
+        "column": 20
+      },
+      "replacement": "false",
+      "original": "!status",
+      "covered": true
+    },
+    {
+      "id": "f93bfeee90",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 58,
+        "column": 23
+      },
+      "end": {
+        "line": 58,
+        "column": 52
+      },
+      "replacement": "false",
+      "original": "result.duration === undefined",
+      "covered": true
+    },
+    {
+      "id": "4818844c4d",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 59,
+        "column": 27
+      },
+      "end": {
+        "line": 59,
+        "column": 46
+      },
+      "replacement": "true",
+      "original": "status === \"failed\"",
+      "covered": true
+    },
+    {
+      "id": "8a3e5a0467",
+      "file": "src/lib/parsers/types.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 22,
+        "column": 7
+      },
+      "end": {
+        "line": 22,
+        "column": 23
+      },
+      "replacement": "false",
+      "original": "message === null",
+      "covered": true
+    },
+    {
+      "id": "112ab60d77",
+      "file": "src/lib/parsers/types.ts",
+      "kind": "LogicalOperator",
+      "start": {
+        "line": 22,
+        "column": 7
+      },
+      "end": {
+        "line": 22,
+        "column": 48
+      },
+      "replacement": "message === null && message === undefined",
+      "original": "message === null || message === undefined",
+      "covered": true
+    },
+    {
+      "id": "c9396cb424",
+      "file": "src/lib/parsers/types.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 22,
+        "column": 7
+      },
+      "end": {
+        "line": 22,
+        "column": 48
+      },
+      "replacement": "false",
+      "original": "message === null || message === undefined",
+      "covered": true
+    },
+    {
+      "id": "fc356f60a1",
+      "file": "src/lib/parsers/types.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 22,
+        "column": 27
+      },
+      "end": {
+        "line": 22,
+        "column": 48
+      },
+      "replacement": "false",
+      "original": "message === undefined",
+      "covered": true
+    },
+    {
+      "id": "3cb0b725c9",
+      "file": "src/lib/parsers/types.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 24,
+        "column": 7
+      },
+      "end": {
+        "line": 24,
+        "column": 21
+      },
+      "replacement": "false",
+      "original": "trimmed === \"\"",
+      "covered": true
+    },
+    {
+      "id": "82623fe36f",
+      "file": "src/lib/ranking.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 10,
+        "column": 71
+      },
+      "end": {
+        "line": 10,
+        "column": 86
+      },
+      "replacement": "a.name <= b.name",
+      "original": "a.name < b.name",
+      "covered": true
+    },
+    {
+      "id": "fb5114b435",
+      "file": "src/lib/ranking.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 10,
+        "column": 71
+      },
+      "end": {
+        "line": 10,
+        "column": 86
+      },
+      "replacement": "true",
+      "original": "a.name < b.name",
+      "covered": true
+    },
+    {
+      "id": "1959853bb6",
+      "file": "src/lib/ranking.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 10,
+        "column": 94
+      },
+      "end": {
+        "line": 10,
+        "column": 109
+      },
+      "replacement": "a.name <= b.name",
+      "original": "a.name > b.name",
+      "covered": false
+    },
+    {
+      "id": "214c83b5e8",
+      "file": "src/lib/ranking.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 10,
+        "column": 94
+      },
+      "end": {
+        "line": 10,
+        "column": 109
+      },
+      "replacement": "a.name >= b.name",
+      "original": "a.name > b.name",
+      "covered": false
+    },
+    {
+      "id": "fa251dbafb",
+      "file": "src/lib/ranking.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 10,
+        "column": 94
+      },
+      "end": {
+        "line": 10,
+        "column": 109
+      },
+      "replacement": "false",
+      "original": "a.name > b.name",
+      "covered": false
+    },
+    {
+      "id": "fcbe7fdc1b",
+      "file": "src/lib/ranking.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 10,
+        "column": 94
+      },
+      "end": {
+        "line": 10,
+        "column": 109
+      },
+      "replacement": "true",
+      "original": "a.name > b.name",
+      "covered": false
+    },
+    {
+      "id": "c189d3a04f",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "ObjectLiteral",
+      "start": {
+        "line": 4,
+        "column": 30
+      },
+      "end": {
+        "line": 4,
+        "column": 64
+      },
+      "replacement": "{}",
+      "original": "{ message: z.string().optional() }",
+      "covered": true
+    },
+    {
+      "id": "1876ba9ad2",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "ObjectLiteral",
+      "start": {
+        "line": 7,
+        "column": 11
+      },
+      "end": {
+        "line": 12,
+        "column": 4
+      },
+      "replacement": "{}",
+      "original": "{\n    status: z.string(),\n    duration: z.number().optional(),\n    error: errorSchema.optional(),\n    errors: z.array(errorSchema).optional(),\n  }",
+      "covered": true
+    },
+    {
+      "id": "d7c22af146",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "ObjectLiteral",
+      "start": {
+        "line": 16,
+        "column": 11
+      },
+      "end": {
+        "line": 19,
+        "column": 4
+      },
+      "replacement": "{}",
+      "original": "{\n    title: z.string(),\n    tests: z.array(z.object({ results: z.array(resultSchema) }).loose()),\n  }",
+      "covered": true
+    },
+    {
+      "id": "de924487dd",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "ObjectLiteral",
+      "start": {
+        "line": 18,
+        "column": 29
+      },
+      "end": {
+        "line": 18,
+        "column": 63
+      },
+      "replacement": "{}",
+      "original": "{ results: z.array(resultSchema) }",
+      "covered": true
+    },
+    {
+      "id": "53973a6871",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "ObjectLiteral",
+      "start": {
+        "line": 26,
+        "column": 13
+      },
+      "end": {
+        "line": 31,
+        "column": 6
+      },
+      "replacement": "{}",
+      "original": "{\n      title: z.string(),\n      file: z.string().optional(),\n      specs: z.array(specSchema).optional(),\n      suites: z.array(suiteSchema).optional(),\n    }",
+      "covered": true
+    },
+    {
+      "id": "89abf2cd1c",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "ArrayDeclaration",
+      "start": {
+        "line": 48,
+        "column": 37
+      },
+      "end": {
+        "line": 48,
+        "column": 39
+      },
+      "replacement": "[\"Stryker was here\"]",
+      "original": "[]",
+      "covered": false
+    },
+    {
+      "id": "35cee3ec07",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "OptionalChaining",
+      "start": {
+        "line": 53,
+        "column": 50
+      },
+      "end": {
+        "line": 53,
+        "column": 96
+      },
+      "replacement": "result.errors?.find(e => e.message).message",
+      "original": "result.errors?.find((e) => e.message)?.message",
+      "covered": true
+    },
+    {
+      "id": "bf8870f442",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "BlockStatement",
+      "start": {
+        "line": 72,
+        "column": 11
+      },
+      "end": {
+        "line": 74,
+        "column": 4
+      },
+      "replacement": "{}",
+      "original": "{\n    throw new ReportParseError(\"Invalid JSON.\");\n  }",
+      "covered": true
+    },
+    {
+      "id": "2b32ac2d01",
+      "file": "src/lib/parsers/types.ts",
+      "kind": "MethodExpression",
+      "start": {
+        "line": 23,
+        "column": 19
+      },
+      "end": {
+        "line": 23,
+        "column": 33
+      },
+      "replacement": "message",
+      "original": "message.trim()",
+      "covered": true
+    },
+    {
+      "id": "9d373e41f2",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 22,
+        "column": 49
+      },
+      "end": {
+        "line": 22,
+        "column": 51
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "\"\"",
+      "covered": true
+    },
+    {
+      "id": "a7715a6e20",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 30,
+        "column": 23
+      },
+      "end": {
+        "line": 30,
+        "column": 30
+      },
+      "replacement": "\"\"",
+      "original": "\"#text\"",
+      "covered": true
+    },
+    {
+      "id": "3b80cd862d",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 31,
+        "column": 66
+      },
+      "end": {
+        "line": 31,
+        "column": 74
+      },
+      "replacement": "\"\"",
+      "original": "\"string\"",
+      "covered": false
+    },
+    {
+      "id": "cb393fad40",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 43,
+        "column": 44
+      },
+      "end": {
+        "line": 43,
+        "column": 46
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "\"\"",
+      "covered": false
+    },
+    {
+      "id": "30110b70e4",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 52,
+        "column": 39
+      },
+      "end": {
+        "line": 52,
+        "column": 41
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "\"\"",
+      "covered": false
+    },
+    {
+      "id": "b6065a7e43",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 41,
+        "column": 16
+      },
+      "end": {
+        "line": 41,
+        "column": 24
+      },
+      "replacement": "\"\"",
+      "original": "\"failed\"",
+      "covered": true
+    },
+    {
+      "id": "8b42cefc76",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 52,
+        "column": 49
+      },
+      "end": {
+        "line": 52,
+        "column": 103
+      },
+      "replacement": "``",
+      "original": "`Unknown Playwright result status \"${result.status}\".`",
+      "covered": false
+    },
+    {
+      "id": "eb38ec2d75",
+      "file": "src/lib/parsers/playwright.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 73,
+        "column": 32
+      },
+      "end": {
+        "line": 73,
+        "column": 47
+      },
+      "replacement": "\"\"",
+      "original": "\"Invalid JSON.\"",
+      "covered": true
+    },
+    {
+      "id": "6b7bd025b8",
+      "file": "src/lib/parsers/types.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 15,
+        "column": 17
+      },
+      "end": {
+        "line": 15,
+        "column": 35
+      },
+      "replacement": "\"\"",
+      "original": "\"ReportParseError\"",
+      "covered": true
+    },
+    {
+      "id": "94f7bb3e25",
+      "file": "src/lib/parsers/types.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 24,
+        "column": 19
+      },
+      "end": {
+        "line": 24,
+        "column": 21
+      },
+      "replacement": "\"Stryker was here!\"",
+      "original": "\"\"",
+      "covered": true
+    }
+  ]
+}
