@@ -7,7 +7,7 @@ import { existsSync } from "node:fs";
 import { cp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { differences, formatScore, readReport, score, type Measurement } from "../src/lib/mutants.ts";
-import { checkAfter, ProofSchema } from "../src/lib/record.ts";
+import { checkAfter, ProofSchema, sameChanges } from "../src/lib/record.ts";
 import { findTarget, mutatePatterns, type Target } from "../src/lib/targets.ts";
 import { checkedOut, loadTargets, main, must, readMeasurement, resultsDir, writeJson } from "./io.ts";
 
@@ -60,8 +60,9 @@ main(async () => {
   const results = resultsDir(target.name);
   const path = join(results, after ? "after.json" : "before.json");
   const fresh = after ? await withNewTests(target, () => measure(target)) : await measure(target);
-  const { caught, slipped } = fresh.totals;
-  console.log(`${target.name}${after ? " with the new tests" : ""}: ${formatScore(score(fresh.totals))} caught (${caught} of ${caught + slipped}, ${slipped} slipped by)`);
+  const totals = after ? sameChanges((await readMeasurement(join(results, "before.json"))).totals, fresh.totals) : fresh.totals;
+  const { caught, slipped } = totals;
+  console.log(`${target.name}${after ? " with the new tests" : ""}: ${formatScore(score(totals))} caught (${caught} of ${caught + slipped}, ${slipped} slipped by)`);
 
   if (after) {
     const proof = ProofSchema.parse(JSON.parse(await readFile(join(results, "proof.json"), "utf8")));

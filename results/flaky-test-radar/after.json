@@ -1,0 +1,256 @@
+{
+  "target": "flaky-test-radar",
+  "commit": "ac0772bd7ab6281a47c2978cf231aae1ed45c413",
+  "totals": {
+    "caught": 325,
+    "slipped": 13,
+    "invalid": 7
+  },
+  "files": {
+    "src/lib/flaky-score.ts": {
+      "caught": 63,
+      "slipped": 1,
+      "invalid": 0
+    },
+    "src/lib/parsers/junit.ts": {
+      "caught": 92,
+      "slipped": 8,
+      "invalid": 3
+    },
+    "src/lib/parsers/playwright.ts": {
+      "caught": 55,
+      "slipped": 0,
+      "invalid": 2
+    },
+    "src/lib/parsers/types.ts": {
+      "caught": 21,
+      "slipped": 0,
+      "invalid": 0
+    },
+    "src/lib/pass-rate.ts": {
+      "caught": 49,
+      "slipped": 0,
+      "invalid": 0
+    },
+    "src/lib/ranking.ts": {
+      "caught": 20,
+      "slipped": 4,
+      "invalid": 2
+    },
+    "src/lib/score-label.ts": {
+      "caught": 25,
+      "slipped": 0,
+      "invalid": 0
+    }
+  },
+  "slipped": [
+    {
+      "id": "59aaa209e0",
+      "file": "src/lib/flaky-score.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 44,
+        "column": 9
+      },
+      "end": {
+        "line": 44,
+        "column": 35
+      },
+      "replacement": "result.status !== \"passed\"",
+      "original": "result.status === \"passed\"",
+      "covered": true
+    },
+    {
+      "id": "4945b9c204",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 22,
+        "column": 10
+      },
+      "end": {
+        "line": 22,
+        "column": 35
+      },
+      "replacement": "true",
+      "original": "typeof value === \"string\"",
+      "covered": true
+    },
+    {
+      "id": "d2e236f02d",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "LogicalOperator",
+      "start": {
+        "line": 28,
+        "column": 7
+      },
+      "end": {
+        "line": 28,
+        "column": 45
+      },
+      "replacement": "element || typeof element === \"object\"",
+      "original": "element && typeof element === \"object\"",
+      "covered": true
+    },
+    {
+      "id": "f1f7f3c68f",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 28,
+        "column": 7
+      },
+      "end": {
+        "line": 28,
+        "column": 45
+      },
+      "replacement": "true",
+      "original": "element && typeof element === \"object\"",
+      "covered": true
+    },
+    {
+      "id": "f2c0c7dfec",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 28,
+        "column": 18
+      },
+      "end": {
+        "line": 28,
+        "column": 45
+      },
+      "replacement": "true",
+      "original": "typeof element === \"object\"",
+      "covered": true
+    },
+    {
+      "id": "9a3ad943a9",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 31,
+        "column": 50
+      },
+      "end": {
+        "line": 31,
+        "column": 74
+      },
+      "replacement": "true",
+      "original": "typeof text === \"string\"",
+      "covered": true
+    },
+    {
+      "id": "120350187e",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 37,
+        "column": 7
+      },
+      "end": {
+        "line": 37,
+        "column": 25
+      },
+      "replacement": "false",
+      "original": "time === undefined",
+      "covered": true
+    },
+    {
+      "id": "7cff010528",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 55,
+        "column": 23
+      },
+      "end": {
+        "line": 55,
+        "column": 42
+      },
+      "replacement": "failures.length >= 0",
+      "original": "failures.length > 0",
+      "covered": true
+    },
+    {
+      "id": "81e6f0e351",
+      "file": "src/lib/parsers/junit.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 55,
+        "column": 23
+      },
+      "end": {
+        "line": 55,
+        "column": 42
+      },
+      "replacement": "true",
+      "original": "failures.length > 0",
+      "covered": true
+    },
+    {
+      "id": "1959853bb6",
+      "file": "src/lib/ranking.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 10,
+        "column": 94
+      },
+      "end": {
+        "line": 10,
+        "column": 109
+      },
+      "replacement": "a.name <= b.name",
+      "original": "a.name > b.name",
+      "covered": true
+    },
+    {
+      "id": "214c83b5e8",
+      "file": "src/lib/ranking.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 10,
+        "column": 94
+      },
+      "end": {
+        "line": 10,
+        "column": 109
+      },
+      "replacement": "a.name >= b.name",
+      "original": "a.name > b.name",
+      "covered": true
+    },
+    {
+      "id": "fa251dbafb",
+      "file": "src/lib/ranking.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 10,
+        "column": 94
+      },
+      "end": {
+        "line": 10,
+        "column": 109
+      },
+      "replacement": "false",
+      "original": "a.name > b.name",
+      "covered": true
+    },
+    {
+      "id": "fcbe7fdc1b",
+      "file": "src/lib/ranking.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 10,
+        "column": 94
+      },
+      "end": {
+        "line": 10,
+        "column": 109
+      },
+      "replacement": "true",
+      "original": "a.name > b.name",
+      "covered": true
+    }
+  ]
+}

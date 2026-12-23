@@ -72,7 +72,10 @@ a real bug of that shape would too.
 - **REQ-AFTER-001** `npm run measure -- <target> --after` runs StrykerJS again with the kept tests
   added and records `after.json`.
 - **REQ-AFTER-002** StrykerJS must agree with the proof: every proven change is caught, nothing
-  caught before slips by, and the number of changes is the same.
+  caught before slips by, the number of changes made is the same, and no more of them stop the code
+  from running.
+- **REQ-AFTER-003** The score after covers the changes counted before. A new test file can make a
+  change countable that used to stop a test file from loading; that never raises the score.
 
 ## CI (`REQ-CI`)
 
