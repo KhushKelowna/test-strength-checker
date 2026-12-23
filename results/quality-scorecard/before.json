@@ -1,0 +1,1985 @@
+{
+  "target": "quality-scorecard",
+  "commit": "af751bd219130c28e7759476c933fb1271bb9f37",
+  "totals": {
+    "caught": 622,
+    "slipped": 122,
+    "invalid": 0
+  },
+  "files": {
+    "src/lib/metrics.ts": {
+      "caught": 360,
+      "slipped": 87,
+      "invalid": 0
+    },
+    "src/lib/okr-score.ts": {
+      "caught": 133,
+      "slipped": 24,
+      "invalid": 0
+    },
+    "src/lib/plan.ts": {
+      "caught": 49,
+      "slipped": 5,
+      "invalid": 0
+    },
+    "src/lib/week.ts": {
+      "caught": 80,
+      "slipped": 6,
+      "invalid": 0
+    }
+  },
+  "slipped": [
+    {
+      "id": "8a7734c70f",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 76,
+        "column": 10
+      },
+      "end": {
+        "line": 76,
+        "column": 30
+      },
+      "replacement": "t > start.getTime()",
+      "original": "t >= start.getTime()",
+      "covered": true
+    },
+    {
+      "id": "574bf3c9fd",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 76,
+        "column": 34
+      },
+      "end": {
+        "line": 76,
+        "column": 51
+      },
+      "replacement": "t <= end.getTime()",
+      "original": "t < end.getTime()",
+      "covered": true
+    },
+    {
+      "id": "6bdc29b656",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 107,
+        "column": 77
+      },
+      "end": {
+        "line": 107,
+        "column": 102
+      },
+      "replacement": "hours.length <= MEDIAN_MIN",
+      "original": "hours.length < MEDIAN_MIN",
+      "covered": true
+    },
+    {
+      "id": "c62db2d225",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 107,
+        "column": 77
+      },
+      "end": {
+        "line": 107,
+        "column": 102
+      },
+      "replacement": "false",
+      "original": "hours.length < MEDIAN_MIN",
+      "covered": true
+    },
+    {
+      "id": "a73187f5ab",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 114,
+        "column": 7
+      },
+      "end": {
+        "line": 114,
+        "column": 32
+      },
+      "replacement": "false",
+      "original": "!snapshot.radar.collected",
+      "covered": true
+    },
+    {
+      "id": "584114aa79",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 123,
+        "column": 90
+      },
+      "end": {
+        "line": 123,
+        "column": 114
+      },
+      "replacement": "true",
+      "original": "scored.length < RATE_MIN",
+      "covered": true
+    },
+    {
+      "id": "63f672882a",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 123,
+        "column": 90
+      },
+      "end": {
+        "line": 123,
+        "column": 114
+      },
+      "replacement": "scored.length <= RATE_MIN",
+      "original": "scored.length < RATE_MIN",
+      "covered": true
+    },
+    {
+      "id": "e652018a3b",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 126,
+        "column": 7
+      },
+      "end": {
+        "line": 126,
+        "column": 25
+      },
+      "replacement": "false",
+      "original": "tests.length === 0",
+      "covered": true
+    },
+    {
+      "id": "b7a5ebff80",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 132,
+        "column": 24
+      },
+      "end": {
+        "line": 132,
+        "column": 47
+      },
+      "replacement": "false",
+      "original": "tests.length < RATE_MIN",
+      "covered": true
+    },
+    {
+      "id": "32d63663bf",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 144,
+        "column": 44
+      },
+      "end": {
+        "line": 144,
+        "column": 83
+      },
+      "replacement": "Date.parse(i.createdAt) <= end.getTime()",
+      "original": "Date.parse(i.createdAt) < end.getTime()",
+      "covered": true
+    },
+    {
+      "id": "676e6b6e01",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 144,
+        "column": 44
+      },
+      "end": {
+        "line": 144,
+        "column": 83
+      },
+      "replacement": "true",
+      "original": "Date.parse(i.createdAt) < end.getTime()",
+      "covered": true
+    },
+    {
+      "id": "584a0aee00",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 144,
+        "column": 88
+      },
+      "end": {
+        "line": 144,
+        "column": 107
+      },
+      "replacement": "i.closedAt !== null",
+      "original": "i.closedAt === null",
+      "covered": true
+    },
+    {
+      "id": "1af7eb4325",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 144,
+        "column": 111
+      },
+      "end": {
+        "line": 144,
+        "column": 150
+      },
+      "replacement": "Date.parse(i.closedAt) > end.getTime()",
+      "original": "Date.parse(i.closedAt) >= end.getTime()",
+      "covered": true
+    },
+    {
+      "id": "a568c6c151",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 144,
+        "column": 111
+      },
+      "end": {
+        "line": 144,
+        "column": 150
+      },
+      "replacement": "Date.parse(i.closedAt) < end.getTime()",
+      "original": "Date.parse(i.closedAt) >= end.getTime()",
+      "covered": true
+    },
+    {
+      "id": "7e964c1b05",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 152,
+        "column": 11
+      },
+      "end": {
+        "line": 152,
+        "column": 31
+      },
+      "replacement": "true",
+      "original": "untracked.length > 0",
+      "covered": true
+    },
+    {
+      "id": "fafc301ea2",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 152,
+        "column": 11
+      },
+      "end": {
+        "line": 152,
+        "column": 31
+      },
+      "replacement": "untracked.length >= 0",
+      "original": "untracked.length > 0",
+      "covered": true
+    },
+    {
+      "id": "9617c3a911",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 158,
+        "column": 7
+      },
+      "end": {
+        "line": 158,
+        "column": 28
+      },
+      "replacement": "false",
+      "original": "!automation.collected",
+      "covered": true
+    },
+    {
+      "id": "a1eddb77de",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 164,
+        "column": 14
+      },
+      "end": {
+        "line": 164,
+        "column": 32
+      },
+      "replacement": "false",
+      "original": "cases.length === 0",
+      "covered": true
+    },
+    {
+      "id": "2cdb66fef6",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 166,
+        "column": 73
+      },
+      "end": {
+        "line": 166,
+        "column": 96
+      },
+      "replacement": "cases.length <= RATE_MIN",
+      "original": "cases.length < RATE_MIN",
+      "covered": true
+    },
+    {
+      "id": "b57ef04b48",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 166,
+        "column": 73
+      },
+      "end": {
+        "line": 166,
+        "column": 96
+      },
+      "replacement": "true",
+      "original": "cases.length < RATE_MIN",
+      "covered": true
+    },
+    {
+      "id": "721308dc87",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 169,
+        "column": 60
+      },
+      "end": {
+        "line": 169,
+        "column": 79
+      },
+      "replacement": "true",
+      "original": "c.priority === \"P1\"",
+      "covered": true
+    },
+    {
+      "id": "c5f0b62ae3",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 169,
+        "column": 60
+      },
+      "end": {
+        "line": 169,
+        "column": 79
+      },
+      "replacement": "c.priority !== \"P1\"",
+      "original": "c.priority === \"P1\"",
+      "covered": true
+    },
+    {
+      "id": "a16a71d932",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 189,
+        "column": 37
+      },
+      "end": {
+        "line": 189,
+        "column": 57
+      },
+      "replacement": "false",
+      "original": "!(metric.id in byId)",
+      "covered": true
+    },
+    {
+      "id": "6c0f589d23",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 195,
+        "column": 7
+      },
+      "end": {
+        "line": 195,
+        "column": 24
+      },
+      "replacement": "false",
+      "original": "week.length === 0",
+      "covered": true
+    },
+    {
+      "id": "d3ac0cdab5",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 198,
+        "column": 7
+      },
+      "end": {
+        "line": 198,
+        "column": 37
+      },
+      "replacement": "lastMerge + 7 * DAY >= coverage",
+      "original": "lastMerge + 7 * DAY > coverage",
+      "covered": true
+    },
+    {
+      "id": "8ad3d6489b",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 204,
+        "column": 11
+      },
+      "end": {
+        "line": 204,
+        "column": 36
+      },
+      "replacement": "false",
+      "original": "!r.pullRequests.collected",
+      "covered": true
+    },
+    {
+      "id": "664fbd2bae",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 210,
+        "column": 22
+      },
+      "end": {
+        "line": 210,
+        "column": 39
+      },
+      "replacement": "true",
+      "original": "o.repo === d.repo",
+      "covered": true
+    },
+    {
+      "id": "b3c9002017",
+      "file": "src/lib/metrics.ts",
+      "kind": "ArithmeticOperator",
+      "start": {
+        "line": 211,
+        "column": 23
+      },
+      "end": {
+        "line": 211,
+        "column": 70
+      },
+      "replacement": "Date.parse(a.mergedAt) + Date.parse(b.mergedAt)",
+      "original": "Date.parse(a.mergedAt) - Date.parse(b.mergedAt)",
+      "covered": true
+    },
+    {
+      "id": "51771fed2f",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 212,
+        "column": 60
+      },
+      "end": {
+        "line": 212,
+        "column": 121
+      },
+      "replacement": "true",
+      "original": "Date.parse(next.mergedAt) - Date.parse(d.mergedAt) <= 7 * DAY",
+      "covered": true
+    },
+    {
+      "id": "6b464db971",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 212,
+        "column": 60
+      },
+      "end": {
+        "line": 212,
+        "column": 121
+      },
+      "replacement": "Date.parse(next.mergedAt) - Date.parse(d.mergedAt) < 7 * DAY",
+      "original": "Date.parse(next.mergedAt) - Date.parse(d.mergedAt) <= 7 * DAY",
+      "covered": true
+    },
+    {
+      "id": "4c7044a8ad",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 214,
+        "column": 79
+      },
+      "end": {
+        "line": 214,
+        "column": 101
+      },
+      "replacement": "true",
+      "original": "week.length < RATE_MIN",
+      "covered": true
+    },
+    {
+      "id": "6fec1da71c",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 214,
+        "column": 79
+      },
+      "end": {
+        "line": 214,
+        "column": 101
+      },
+      "replacement": "week.length <= RATE_MIN",
+      "original": "week.length < RATE_MIN",
+      "covered": true
+    },
+    {
+      "id": "741818e3e6",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 226,
+        "column": 11
+      },
+      "end": {
+        "line": 226,
+        "column": 30
+      },
+      "replacement": "true",
+      "original": "period.end !== null",
+      "covered": true
+    },
+    {
+      "id": "375a3203ef",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 227,
+        "column": 24
+      },
+      "end": {
+        "line": 227,
+        "column": 43
+      },
+      "replacement": "period.end !== null",
+      "original": "period.end === null",
+      "covered": true
+    },
+    {
+      "id": "e3efbda095",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 227,
+        "column": 24
+      },
+      "end": {
+        "line": 227,
+        "column": 43
+      },
+      "replacement": "false",
+      "original": "period.end === null",
+      "covered": true
+    },
+    {
+      "id": "8ce780d6fa",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 227,
+        "column": 24
+      },
+      "end": {
+        "line": 227,
+        "column": 86
+      },
+      "replacement": "true",
+      "original": "period.end === null || Date.parse(period.end) >= end.getTime()",
+      "covered": true
+    },
+    {
+      "id": "056d9ff06f",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 227,
+        "column": 47
+      },
+      "end": {
+        "line": 227,
+        "column": 86
+      },
+      "replacement": "Date.parse(period.end) > end.getTime()",
+      "original": "Date.parse(period.end) >= end.getTime()",
+      "covered": true
+    },
+    {
+      "id": "98648ba72f",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 228,
+        "column": 11
+      },
+      "end": {
+        "line": 228,
+        "column": 51
+      },
+      "replacement": "Date.parse(period.start) <= end.getTime()",
+      "original": "Date.parse(period.start) < end.getTime()",
+      "covered": true
+    },
+    {
+      "id": "b344465e38",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 228,
+        "column": 11
+      },
+      "end": {
+        "line": 228,
+        "column": 51
+      },
+      "replacement": "true",
+      "original": "Date.parse(period.start) < end.getTime()",
+      "covered": true
+    },
+    {
+      "id": "7a2fd47473",
+      "file": "src/lib/metrics.ts",
+      "kind": "LogicalOperator",
+      "start": {
+        "line": 228,
+        "column": 11
+      },
+      "end": {
+        "line": 228,
+        "column": 63
+      },
+      "replacement": "Date.parse(period.start) < end.getTime() || stillRed",
+      "original": "Date.parse(period.start) < end.getTime() && stillRed",
+      "covered": true
+    },
+    {
+      "id": "ddb61287d0",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 228,
+        "column": 11
+      },
+      "end": {
+        "line": 228,
+        "column": 63
+      },
+      "replacement": "true",
+      "original": "Date.parse(period.start) < end.getTime() && stillRed",
+      "covered": true
+    },
+    {
+      "id": "9991474d1d",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 232,
+        "column": 7
+      },
+      "end": {
+        "line": 232,
+        "column": 21
+      },
+      "replacement": "false",
+      "original": "value === null",
+      "covered": true
+    },
+    {
+      "id": "6bf010129f",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 232,
+        "column": 82
+      },
+      "end": {
+        "line": 232,
+        "column": 112
+      },
+      "replacement": "Object.keys(detail).length >= 0",
+      "original": "Object.keys(detail).length > 0",
+      "covered": true
+    },
+    {
+      "id": "8e19909db3",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 232,
+        "column": 82
+      },
+      "end": {
+        "line": 232,
+        "column": 112
+      },
+      "replacement": "Object.keys(detail).length <= 0",
+      "original": "Object.keys(detail).length > 0",
+      "covered": true
+    },
+    {
+      "id": "90b8976f11",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 232,
+        "column": 82
+      },
+      "end": {
+        "line": 232,
+        "column": 112
+      },
+      "replacement": "true",
+      "original": "Object.keys(detail).length > 0",
+      "covered": true
+    },
+    {
+      "id": "c936dbc126",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 232,
+        "column": 82
+      },
+      "end": {
+        "line": 232,
+        "column": 112
+      },
+      "replacement": "false",
+      "original": "Object.keys(detail).length > 0",
+      "covered": true
+    },
+    {
+      "id": "8337838a52",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 233,
+        "column": 55
+      },
+      "end": {
+        "line": 233,
+        "column": 84
+      },
+      "replacement": "durations.length <= MEDIAN_MIN",
+      "original": "durations.length < MEDIAN_MIN",
+      "covered": true
+    },
+    {
+      "id": "9b6c9792c5",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 233,
+        "column": 55
+      },
+      "end": {
+        "line": 233,
+        "column": 84
+      },
+      "replacement": "true",
+      "original": "durations.length < MEDIAN_MIN",
+      "covered": true
+    },
+    {
+      "id": "0401d50a04",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 233,
+        "column": 90
+      },
+      "end": {
+        "line": 233,
+        "column": 120
+      },
+      "replacement": "true",
+      "original": "Object.keys(detail).length > 0",
+      "covered": true
+    },
+    {
+      "id": "ca618c4de7",
+      "file": "src/lib/metrics.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 233,
+        "column": 90
+      },
+      "end": {
+        "line": 233,
+        "column": 120
+      },
+      "replacement": "Object.keys(detail).length >= 0",
+      "original": "Object.keys(detail).length > 0",
+      "covered": true
+    },
+    {
+      "id": "a770aa1ea1",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 240,
+        "column": 5
+      },
+      "end": {
+        "line": 240,
+        "column": 26
+      },
+      "replacement": "false",
+      "original": "missingPrs.length > 0",
+      "covered": true
+    },
+    {
+      "id": "8f4e7275f7",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 241,
+        "column": 7
+      },
+      "end": {
+        "line": 241,
+        "column": 22
+      },
+      "replacement": "false",
+      "original": "reason !== null",
+      "covered": true
+    },
+    {
+      "id": "3b842a50f5",
+      "file": "src/lib/metrics.ts",
+      "kind": "LogicalOperator",
+      "start": {
+        "line": 241,
+        "column": 7
+      },
+      "end": {
+        "line": 241,
+        "column": 47
+      },
+      "replacement": "reason !== null && !automation.collected",
+      "original": "reason !== null || !automation.collected",
+      "covered": true
+    },
+    {
+      "id": "7c6666c99c",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 241,
+        "column": 7
+      },
+      "end": {
+        "line": 241,
+        "column": 47
+      },
+      "replacement": "false",
+      "original": "reason !== null || !automation.collected",
+      "covered": true
+    },
+    {
+      "id": "8ca62b6c6e",
+      "file": "src/lib/metrics.ts",
+      "kind": "LogicalOperator",
+      "start": {
+        "line": 242,
+        "column": 18
+      },
+      "end": {
+        "line": 242,
+        "column": 59
+      },
+      "replacement": "reason && \"automation repo not collected\"",
+      "original": "reason ?? \"automation repo not collected\"",
+      "covered": true
+    },
+    {
+      "id": "bbc3708aa0",
+      "file": "src/lib/metrics.ts",
+      "kind": "ArithmeticOperator",
+      "start": {
+        "line": 246,
+        "column": 18
+      },
+      "end": {
+        "line": 246,
+        "column": 62
+      },
+      "replacement": "appDeployments / automation.automated.length",
+      "original": "appDeployments * automation.automated.length",
+      "covered": true
+    },
+    {
+      "id": "038d336158",
+      "file": "src/lib/metrics.ts",
+      "kind": "BooleanLiteral",
+      "start": {
+        "line": 251,
+        "column": 70
+      },
+      "end": {
+        "line": 251,
+        "column": 75
+      },
+      "replacement": "true",
+      "original": "false",
+      "covered": true
+    },
+    {
+      "id": "c68b51a8f8",
+      "file": "src/lib/metrics.ts",
+      "kind": "ArithmeticOperator",
+      "start": {
+        "line": 254,
+        "column": 34
+      },
+      "end": {
+        "line": 254,
+        "column": 57
+      },
+      "replacement": "(saved - spent) * spent",
+      "original": "(saved - spent) / spent",
+      "covered": true
+    },
+    {
+      "id": "4d0cea83b1",
+      "file": "src/lib/metrics.ts",
+      "kind": "BooleanLiteral",
+      "start": {
+        "line": 254,
+        "column": 82
+      },
+      "end": {
+        "line": 254,
+        "column": 87
+      },
+      "replacement": "true",
+      "original": "false",
+      "covered": true
+    },
+    {
+      "id": "534f9e275b",
+      "file": "src/lib/okr-score.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 60,
+        "column": 10
+      },
+      "end": {
+        "line": 60,
+        "column": 33
+      },
+      "replacement": "score > elapsed - 0.25",
+      "original": "score >= elapsed - 0.25",
+      "covered": true
+    },
+    {
+      "id": "029b76fbb2",
+      "file": "src/lib/okr-score.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 74,
+        "column": 7
+      },
+      "end": {
+        "line": 74,
+        "column": 15
+      },
+      "replacement": "false",
+      "original": "!quarter",
+      "covered": true
+    },
+    {
+      "id": "3a1a2ed741",
+      "file": "src/lib/okr-score.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 79,
+        "column": 12
+      },
+      "end": {
+        "line": 79,
+        "column": 40
+      },
+      "replacement": "t > quarter.start.getTime()",
+      "original": "t >= quarter.start.getTime()",
+      "covered": true
+    },
+    {
+      "id": "61c56f686c",
+      "file": "src/lib/okr-score.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 79,
+        "column": 44
+      },
+      "end": {
+        "line": 79,
+        "column": 69
+      },
+      "replacement": "t <= quarter.end.getTime()",
+      "original": "t < quarter.end.getTime()",
+      "covered": true
+    },
+    {
+      "id": "d81063bc08",
+      "file": "src/lib/okr-score.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 79,
+        "column": 44
+      },
+      "end": {
+        "line": 79,
+        "column": 69
+      },
+      "replacement": "true",
+      "original": "t < quarter.end.getTime()",
+      "covered": true
+    },
+    {
+      "id": "6b400fd75e",
+      "file": "src/lib/okr-score.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 88,
+        "column": 23
+      },
+      "end": {
+        "line": 88,
+        "column": 39
+      },
+      "replacement": "false",
+      "original": "current === null",
+      "covered": true
+    },
+    {
+      "id": "0ef78eba0e",
+      "file": "src/lib/okr-score.ts",
+      "kind": "EqualityOperator",
+      "start": {
+        "line": 89,
+        "column": 22
+      },
+      "end": {
+        "line": 89,
+        "column": 38
+      },
+      "replacement": "current !== null",
+      "original": "current === null",
+      "covered": true
+    },
+    {
+      "id": "4961c87bea",
+      "file": "src/lib/okr-score.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 89,
+        "column": 22
+      },
+      "end": {
+        "line": 89,
+        "column": 38
+      },
+      "replacement": "false",
+      "original": "current === null",
+      "covered": true
+    },
+    {
+      "id": "e9090bf252",
+      "file": "src/lib/okr-score.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 89,
+        "column": 22
+      },
+      "end": {
+        "line": 89,
+        "column": 38
+      },
+      "replacement": "true",
+      "original": "current === null",
+      "covered": true
+    },
+    {
+      "id": "6bb4f6a9b8",
+      "file": "src/lib/okr-score.ts",
+      "kind": "LogicalOperator",
+      "start": {
+        "line": 89,
+        "column": 42
+      },
+      "end": {
+        "line": 89,
+        "column": 78
+      },
+      "replacement": "metric?.note && \"no value this week\"",
+      "original": "metric?.note ?? \"no value this week\"",
+      "covered": false
+    },
+    {
+      "id": "bb9a8e61e4",
+      "file": "src/lib/okr-score.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 98,
+        "column": 9
+      },
+      "end": {
+        "line": 98,
+        "column": 28
+      },
+      "replacement": "true",
+      "original": "valued.length === 0",
+      "covered": true
+    },
+    {
+      "id": "7d70dfd0f3",
+      "file": "src/lib/okr-score.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 106,
+        "column": 19
+      },
+      "end": {
+        "line": 106,
+        "column": 38
+      },
+      "replacement": "false",
+      "original": "scores.length === 0",
+      "covered": true
+    },
+    {
+      "id": "e14b96b9b2",
+      "file": "src/lib/okr-score.ts",
+      "kind": "ArithmeticOperator",
+      "start": {
+        "line": 106,
+        "column": 59
+      },
+      "end": {
+        "line": 106,
+        "column": 108
+      },
+      "replacement": "scores.reduce((a, b) => a + b, 0) * scores.length",
+      "original": "scores.reduce((a, b) => a + b, 0) / scores.length",
+      "covered": true
+    },
+    {
+      "id": "42a27d0629",
+      "file": "src/lib/plan.ts",
+      "kind": "BooleanLiteral",
+      "start": {
+        "line": 29,
+        "column": 14
+      },
+      "end": {
+        "line": 29,
+        "column": 19
+      },
+      "replacement": "true",
+      "original": "false",
+      "covered": true
+    },
+    {
+      "id": "8b064ad89f",
+      "file": "src/lib/plan.ts",
+      "kind": "BooleanLiteral",
+      "start": {
+        "line": 33,
+        "column": 14
+      },
+      "end": {
+        "line": 33,
+        "column": 19
+      },
+      "replacement": "true",
+      "original": "false",
+      "covered": true
+    },
+    {
+      "id": "3ac73768db",
+      "file": "src/lib/plan.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 38,
+        "column": 29
+      },
+      "end": {
+        "line": 38,
+        "column": 71
+      },
+      "replacement": "true",
+      "original": "input.week !== undefined || input.backfill",
+      "covered": true
+    },
+    {
+      "id": "62346c472c",
+      "file": "src/lib/plan.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 40,
+        "column": 11
+      },
+      "end": {
+        "line": 40,
+        "column": 35
+      },
+      "replacement": "true",
+      "original": "input.week !== undefined",
+      "covered": true
+    },
+    {
+      "id": "8b3b41872e",
+      "file": "src/lib/plan.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 43,
+        "column": 30
+      },
+      "end": {
+        "line": 43,
+        "column": 54
+      },
+      "replacement": "false",
+      "original": "input.week !== undefined",
+      "covered": true
+    },
+    {
+      "id": "7668a7e195",
+      "file": "src/lib/week.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 96,
+        "column": 7
+      },
+      "end": {
+        "line": 96,
+        "column": 9
+      },
+      "replacement": "false",
+      "original": "!q",
+      "covered": true
+    },
+    {
+      "id": "ea3c11462c",
+      "file": "src/lib/metrics.ts",
+      "kind": "Regex",
+      "start": {
+        "line": 45,
+        "column": 10
+      },
+      "end": {
+        "line": 45,
+        "column": 40
+      },
+      "replacement": "/(fix(\\([^)]*\\))?:|Revert\\b)/",
+      "original": "/^(fix(\\([^)]*\\))?:|Revert\\b)/",
+      "covered": true
+    },
+    {
+      "id": "5f65f35808",
+      "file": "src/lib/metrics.ts",
+      "kind": "ArrayDeclaration",
+      "start": {
+        "line": 93,
+        "column": 131
+      },
+      "end": {
+        "line": 93,
+        "column": 133
+      },
+      "replacement": "[\"Stryker was here\"]",
+      "original": "[]",
+      "covered": true
+    },
+    {
+      "id": "d3342811e6",
+      "file": "src/lib/metrics.ts",
+      "kind": "BlockStatement",
+      "start": {
+        "line": 114,
+        "column": 34
+      },
+      "end": {
+        "line": 116,
+        "column": 4
+      },
+      "replacement": "{}",
+      "original": "{\n    values.push(none(\"flaky-rate\", snapshot.radar.reason), none(\"unscored-share\", snapshot.radar.reason));\n  }",
+      "covered": false
+    },
+    {
+      "id": "3609066168",
+      "file": "src/lib/metrics.ts",
+      "kind": "ArrayDeclaration",
+      "start": {
+        "line": 142,
+        "column": 97
+      },
+      "end": {
+        "line": 142,
+        "column": 99
+      },
+      "replacement": "[\"Stryker was here\"]",
+      "original": "[]",
+      "covered": false
+    },
+    {
+      "id": "80e880b8d5",
+      "file": "src/lib/metrics.ts",
+      "kind": "BlockStatement",
+      "start": {
+        "line": 158,
+        "column": 30
+      },
+      "end": {
+        "line": 160,
+        "column": 4
+      },
+      "replacement": "{}",
+      "original": "{\n    values.push(none(\"automation-coverage\", automation.reason), none(\"p1-automation-coverage\", automation.reason));\n  }",
+      "covered": false
+    },
+    {
+      "id": "410d42ca1c",
+      "file": "src/lib/metrics.ts",
+      "kind": "MethodExpression",
+      "start": {
+        "line": 169,
+        "column": 26
+      },
+      "end": {
+        "line": 169,
+        "column": 80
+      },
+      "replacement": "automation.designed",
+      "original": "automation.designed.filter((c) => c.priority === \"P1\")",
+      "covered": true
+    },
+    {
+      "id": "aabd213eac",
+      "file": "src/lib/metrics.ts",
+      "kind": "MethodExpression",
+      "start": {
+        "line": 209,
+        "column": 18
+      },
+      "end": {
+        "line": 211,
+        "column": 71
+      },
+      "replacement": "[...all.values()].filter(o => o.repo === d.repo && Date.parse(o.mergedAt) > Date.parse(d.mergedAt))",
+      "original": "[...all.values()]\n      .filter((o) => o.repo === d.repo && Date.parse(o.mergedAt) > Date.parse(d.mergedAt))\n      .sort((a, b) => Date.parse(a.mergedAt) - Date.parse(b.mergedAt))",
+      "covered": true
+    },
+    {
+      "id": "f01e6bc2b5",
+      "file": "src/lib/metrics.ts",
+      "kind": "ArrowFunction",
+      "start": {
+        "line": 211,
+        "column": 13
+      },
+      "end": {
+        "line": 211,
+        "column": 70
+      },
+      "replacement": "() => undefined",
+      "original": "(a, b) => Date.parse(a.mergedAt) - Date.parse(b.mergedAt)",
+      "covered": true
+    },
+    {
+      "id": "b68a70c873",
+      "file": "src/lib/metrics.ts",
+      "kind": "ArrayDeclaration",
+      "start": {
+        "line": 224,
+        "column": 141
+      },
+      "end": {
+        "line": 224,
+        "column": 143
+      },
+      "replacement": "[\"Stryker was here\"]",
+      "original": "[]",
+      "covered": false
+    },
+    {
+      "id": "65aa954791",
+      "file": "src/lib/metrics.ts",
+      "kind": "ObjectLiteral",
+      "start": {
+        "line": 232,
+        "column": 115
+      },
+      "end": {
+        "line": 232,
+        "column": 125
+      },
+      "replacement": "{}",
+      "original": "{ detail }",
+      "covered": false
+    },
+    {
+      "id": "339cdfc644",
+      "file": "src/lib/okr-score.ts",
+      "kind": "OptionalChaining",
+      "start": {
+        "line": 84,
+        "column": 22
+      },
+      "end": {
+        "line": 84,
+        "column": 66
+      },
+      "replacement": "input.metricsByWeek[input.week][kr.metric]",
+      "original": "input.metricsByWeek[input.week]?.[kr.metric]",
+      "covered": true
+    },
+    {
+      "id": "840fe6d927",
+      "file": "src/lib/okr-score.ts",
+      "kind": "OptionalChaining",
+      "start": {
+        "line": 85,
+        "column": 23
+      },
+      "end": {
+        "line": 85,
+        "column": 36
+      },
+      "replacement": "metric.value",
+      "original": "metric?.value",
+      "covered": true
+    },
+    {
+      "id": "cf39138892",
+      "file": "src/lib/okr-score.ts",
+      "kind": "OptionalChaining",
+      "start": {
+        "line": 89,
+        "column": 42
+      },
+      "end": {
+        "line": 89,
+        "column": 54
+      },
+      "replacement": "metric.note",
+      "original": "metric?.note",
+      "covered": false
+    },
+    {
+      "id": "1d08219518",
+      "file": "src/lib/okr-score.ts",
+      "kind": "ObjectLiteral",
+      "start": {
+        "line": 90,
+        "column": 87
+      },
+      "end": {
+        "line": 90,
+        "column": 95
+      },
+      "replacement": "{}",
+      "original": "{ note }",
+      "covered": false
+    },
+    {
+      "id": "3934e5caa6",
+      "file": "src/lib/okr-score.ts",
+      "kind": "OptionalChaining",
+      "start": {
+        "line": 93,
+        "column": 21
+      },
+      "end": {
+        "line": 93,
+        "column": 56
+      },
+      "replacement": "input.metricsByWeek[w][kr.metric]",
+      "original": "input.metricsByWeek[w]?.[kr.metric]",
+      "covered": true
+    },
+    {
+      "id": "5bf7faaf23",
+      "file": "src/lib/okr-score.ts",
+      "kind": "OptionalChaining",
+      "start": {
+        "line": 93,
+        "column": 21
+      },
+      "end": {
+        "line": 93,
+        "column": 63
+      },
+      "replacement": "input.metricsByWeek[w]?.[kr.metric].value",
+      "original": "input.metricsByWeek[w]?.[kr.metric]?.value",
+      "covered": true
+    },
+    {
+      "id": "c41221ed7f",
+      "file": "src/lib/okr-score.ts",
+      "kind": "OptionalChaining",
+      "start": {
+        "line": 101,
+        "column": 16
+      },
+      "end": {
+        "line": 101,
+        "column": 28
+      },
+      "replacement": "metric.note",
+      "original": "metric?.note",
+      "covered": true
+    },
+    {
+      "id": "35d1fb101c",
+      "file": "src/lib/week.ts",
+      "kind": "Regex",
+      "start": {
+        "line": 43,
+        "column": 17
+      },
+      "end": {
+        "line": 43,
+        "column": 37
+      },
+      "replacement": "/^(\\d{4})-W(\\d{2})/",
+      "original": "/^(\\d{4})-W(\\d{2})$/",
+      "covered": true
+    },
+    {
+      "id": "45fd76b8b2",
+      "file": "src/lib/week.ts",
+      "kind": "Regex",
+      "start": {
+        "line": 43,
+        "column": 17
+      },
+      "end": {
+        "line": 43,
+        "column": 37
+      },
+      "replacement": "/(\\d{4})-W(\\d{2})$/",
+      "original": "/^(\\d{4})-W(\\d{2})$/",
+      "covered": true
+    },
+    {
+      "id": "4697240146",
+      "file": "src/lib/week.ts",
+      "kind": "Regex",
+      "start": {
+        "line": 86,
+        "column": 17
+      },
+      "end": {
+        "line": 86,
+        "column": 37
+      },
+      "replacement": "/(\\d{4})-Q([1-4])$/",
+      "original": "/^(\\d{4})-Q([1-4])$/",
+      "covered": true
+    },
+    {
+      "id": "7967d928ef",
+      "file": "src/lib/week.ts",
+      "kind": "Regex",
+      "start": {
+        "line": 86,
+        "column": 17
+      },
+      "end": {
+        "line": 86,
+        "column": 37
+      },
+      "replacement": "/^(\\d{4})-Q([1-4])/",
+      "original": "/^(\\d{4})-Q([1-4])$/",
+      "covered": true
+    },
+    {
+      "id": "87f20b72eb",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 34,
+        "column": 53
+      },
+      "end": {
+        "line": 34,
+        "column": 64
+      },
+      "replacement": "\"\"",
+      "original": "\"timed_out\"",
+      "covered": true
+    },
+    {
+      "id": "ba429f71c6",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 34,
+        "column": 66
+      },
+      "end": {
+        "line": 34,
+        "column": 83
+      },
+      "replacement": "\"\"",
+      "original": "\"startup_failure\"",
+      "covered": true
+    },
+    {
+      "id": "e7407801c4",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 96,
+        "column": 69
+      },
+      "end": {
+        "line": 96,
+        "column": 73
+      },
+      "replacement": "\"\"",
+      "original": "\", \"",
+      "covered": true
+    },
+    {
+      "id": "b26bf7c495",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 115,
+        "column": 22
+      },
+      "end": {
+        "line": 115,
+        "column": 34
+      },
+      "replacement": "\"\"",
+      "original": "\"flaky-rate\"",
+      "covered": false
+    },
+    {
+      "id": "bcf385407d",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 115,
+        "column": 65
+      },
+      "end": {
+        "line": 115,
+        "column": 81
+      },
+      "replacement": "\"\"",
+      "original": "\"unscored-share\"",
+      "covered": false
+    },
+    {
+      "id": "bdf9bcf4e9",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 127,
+        "column": 16
+      },
+      "end": {
+        "line": 127,
+        "column": 32
+      },
+      "replacement": "\"\"",
+      "original": "\"unscored-share\"",
+      "covered": false
+    },
+    {
+      "id": "f13149fc68",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 127,
+        "column": 34
+      },
+      "end": {
+        "line": 127,
+        "column": 58
+      },
+      "replacement": "\"\"",
+      "original": "\"the radar has no tests\"",
+      "covered": false
+    },
+    {
+      "id": "47a064d653",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 152,
+        "column": 75
+      },
+      "end": {
+        "line": 152,
+        "column": 79
+      },
+      "replacement": "\"\"",
+      "original": "\", \"",
+      "covered": true
+    },
+    {
+      "id": "899e5ad354",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 159,
+        "column": 22
+      },
+      "end": {
+        "line": 159,
+        "column": 43
+      },
+      "replacement": "\"\"",
+      "original": "\"automation-coverage\"",
+      "covered": false
+    },
+    {
+      "id": "a32ce1a1fa",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 159,
+        "column": 70
+      },
+      "end": {
+        "line": 159,
+        "column": 94
+      },
+      "replacement": "\"\"",
+      "original": "\"p1-automation-coverage\"",
+      "covered": false
+    },
+    {
+      "id": "d75cb06387",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 165,
+        "column": 20
+      },
+      "end": {
+        "line": 165,
+        "column": 39
+      },
+      "replacement": "\"\"",
+      "original": "\"no designed cases\"",
+      "covered": false
+    },
+    {
+      "id": "bf8982b240",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 189,
+        "column": 75
+      },
+      "end": {
+        "line": 189,
+        "column": 113
+      },
+      "replacement": "``",
+      "original": "`metric ${metric.id} was not computed`",
+      "covered": false
+    },
+    {
+      "id": "0ae66a1282",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 195,
+        "column": 42
+      },
+      "end": {
+        "line": 195,
+        "column": 68
+      },
+      "replacement": "\"\"",
+      "original": "\"no deployments this week\"",
+      "covered": true
+    },
+    {
+      "id": "1f98321b4a",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 220,
+        "column": 85
+      },
+      "end": {
+        "line": 220,
+        "column": 89
+      },
+      "replacement": "\"\"",
+      "original": "\", \"",
+      "covered": true
+    },
+    {
+      "id": "f0fa7100a4",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 232,
+        "column": 44
+      },
+      "end": {
+        "line": 232,
+        "column": 75
+      },
+      "replacement": "\"\"",
+      "original": "\"no red period ended this week\"",
+      "covered": true
+    },
+    {
+      "id": "8d286e1677",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 240,
+        "column": 29
+      },
+      "end": {
+        "line": 240,
+        "column": 87
+      },
+      "replacement": "``",
+      "original": "`pull requests not collected for ${missingPrs.join(\", \")}`",
+      "covered": true
+    },
+    {
+      "id": "c7ba45cee9",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 240,
+        "column": 80
+      },
+      "end": {
+        "line": 240,
+        "column": 84
+      },
+      "replacement": "\"\"",
+      "original": "\", \"",
+      "covered": true
+    },
+    {
+      "id": "5263e1b224",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 242,
+        "column": 28
+      },
+      "end": {
+        "line": 242,
+        "column": 59
+      },
+      "replacement": "\"\"",
+      "original": "\"automation repo not collected\"",
+      "covered": true
+    },
+    {
+      "id": "972bd6626d",
+      "file": "src/lib/okr-score.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 74,
+        "column": 33
+      },
+      "end": {
+        "line": 74,
+        "column": 75
+      },
+      "replacement": "``",
+      "original": "`\"${input.okrs.quarter}\" is not a quarter`",
+      "covered": false
+    },
+    {
+      "id": "8e56e89069",
+      "file": "src/lib/okr-score.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 89,
+        "column": 58
+      },
+      "end": {
+        "line": 89,
+        "column": 78
+      },
+      "replacement": "\"\"",
+      "original": "\"no value this week\"",
+      "covered": false
+    },
+    {
+      "id": "49bb3e1354",
+      "file": "src/lib/okr-score.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 90,
+        "column": 51
+      },
+      "end": {
+        "line": 90,
+        "column": 57
+      },
+      "replacement": "\"\"",
+      "original": "\"move\"",
+      "covered": true
+    },
+    {
+      "id": "1f77e60dd9",
+      "file": "src/lib/okr-score.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 101,
+        "column": 32
+      },
+      "end": {
+        "line": 101,
+        "column": 72
+      },
+      "replacement": "\"\"",
+      "original": "\"no week in the quarter has a value yet\"",
+      "covered": true
+    },
+    {
+      "id": "76c46fd35b",
+      "file": "src/lib/week.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 96,
+        "column": 27
+      },
+      "end": {
+        "line": 96,
+        "column": 68
+      },
+      "replacement": "``",
+      "original": "`\"${quarter}\" is not a quarter (YYYY-Qn)`",
+      "covered": false
+    }
+  ]
+}

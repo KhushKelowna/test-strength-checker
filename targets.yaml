@@ -1,0 +1,41 @@
+# The code this checker measures. Each target is a public repo of the same author, pinned to a
+# commit so every number can be reproduced (REQ-TGT). Moving a pin means measuring again.
+targets:
+  - name: flaky-test-radar
+    repo: https://github.com/KhushKelowna/flaky-test-radar
+    commit: ac0772bd7ab6281a47c2978cf231aae1ed45c413
+    about: The rules that decide which tests are flaky, and the parsers that read test reports.
+    mutate:
+      - src/lib/**/*.ts
+    # How the repo's own code writes a relative import: "./flaky-score", with no extension.
+    importExtension: ""
+    excluded:
+      - path: src/lib/demo-data.ts
+        why: Makes up the public demo's sample data. No rule or user decision depends on it. It scored 33% in a trial run.
+      - path: src/lib/sample-data.ts
+        why: A constant list of sample rows with no logic.
+  - name: quality-scorecard
+    repo: https://github.com/KhushKelowna/quality-scorecard
+    commit: af751bd219130c28e7759476c933fb1271bb9f37
+    about: The formulas behind the weekly numbers leaders read.
+    mutate:
+      - src/lib/metrics.ts
+      - src/lib/okr-score.ts
+      - src/lib/week.ts
+      - src/lib/plan.ts
+    importExtension: ".ts"
+    excluded:
+      - path: src/lib/report/
+        why: Page layout and wording, reviewed by eye. It scored 38% in a trial run, so a wrong label there can slip through.
+      - path: src/lib/summary/
+        why: The optional AI summary, which never changes a number.
+      - path: src/lib/ (the other files)
+        why: Configuration and file formats. Left out to keep a run short. The whole folder scored 69% in a trial run.
+  - name: qa-radar-mcp
+    repo: https://github.com/KhushKelowna/qa-radar-mcp
+    commit: 82ca62d0fdfbd23d51c50aadfd8f23fb94677e43
+    about: The answers Claude gets about test results, and the search for duplicate bugs.
+    mutate:
+      - src/lib/**/*.ts
+    importExtension: ".js"
+    excluded: []
