@@ -1,0 +1,129 @@
+{
+  "target": "quality-scorecard",
+  "commit": "af751bd219130c28e7759476c933fb1271bb9f37",
+  "totals": {
+    "caught": 738,
+    "slipped": 6,
+    "invalid": 0
+  },
+  "files": {
+    "src/lib/metrics.ts": {
+      "caught": 444,
+      "slipped": 3,
+      "invalid": 0
+    },
+    "src/lib/okr-score.ts": {
+      "caught": 154,
+      "slipped": 3,
+      "invalid": 0
+    },
+    "src/lib/plan.ts": {
+      "caught": 54,
+      "slipped": 0,
+      "invalid": 0
+    },
+    "src/lib/week.ts": {
+      "caught": 86,
+      "slipped": 0,
+      "invalid": 0
+    }
+  },
+  "slipped": [
+    {
+      "id": "741818e3e6",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 226,
+        "column": 11
+      },
+      "end": {
+        "line": 226,
+        "column": 30
+      },
+      "replacement": "true",
+      "original": "period.end !== null",
+      "covered": true
+    },
+    {
+      "id": "029b76fbb2",
+      "file": "src/lib/okr-score.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 74,
+        "column": 7
+      },
+      "end": {
+        "line": 74,
+        "column": 15
+      },
+      "replacement": "false",
+      "original": "!quarter",
+      "covered": true
+    },
+    {
+      "id": "5f65f35808",
+      "file": "src/lib/metrics.ts",
+      "kind": "ArrayDeclaration",
+      "start": {
+        "line": 93,
+        "column": 131
+      },
+      "end": {
+        "line": 93,
+        "column": 133
+      },
+      "replacement": "[\"Stryker was here\"]",
+      "original": "[]",
+      "covered": true
+    },
+    {
+      "id": "3609066168",
+      "file": "src/lib/metrics.ts",
+      "kind": "ArrayDeclaration",
+      "start": {
+        "line": 142,
+        "column": 97
+      },
+      "end": {
+        "line": 142,
+        "column": 99
+      },
+      "replacement": "[\"Stryker was here\"]",
+      "original": "[]",
+      "covered": false
+    },
+    {
+      "id": "3934e5caa6",
+      "file": "src/lib/okr-score.ts",
+      "kind": "OptionalChaining",
+      "start": {
+        "line": 93,
+        "column": 21
+      },
+      "end": {
+        "line": 93,
+        "column": 56
+      },
+      "replacement": "input.metricsByWeek[w][kr.metric]",
+      "original": "input.metricsByWeek[w]?.[kr.metric]",
+      "covered": true
+    },
+    {
+      "id": "49bb3e1354",
+      "file": "src/lib/okr-score.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 90,
+        "column": 51
+      },
+      "end": {
+        "line": 90,
+        "column": 57
+      },
+      "replacement": "\"\"",
+      "original": "\"move\"",
+      "covered": true
+    }
+  ]
+}

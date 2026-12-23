@@ -1,0 +1,6 @@
+{
+  "key": "de9bb7586f317c02c4e6cfb5ff6b83d81ee87833710099f57c1b57a3e5890f9c",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-23T08:10:48.521Z",
+  "text": "{\n  \"imports\": [],\n  \"setup\": \"\",\n  \"tests\": [],\n  \"cannotCatch\": [\n    {\n      \"id\": \"029b76fbb2\",\n      \"reason\": \"The existing invalid-quarter test uses no weekly metrics and still passes with this change, so the next line, quarterElapsed, must already reject the same string with the same message. I infer it does so for every string parseQuarter rejects, leaving no visible difference; week.ts was not provided to confirm this.\"\n    }\n  ]\n}"
+}

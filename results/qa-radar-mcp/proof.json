@@ -1,0 +1,532 @@
+{
+  "target": "qa-radar-mcp",
+  "commit": "82ca62d0fdfbd23d51c50aadfd8f23fb94677e43",
+  "model": "claude-sonnet-5-6",
+  "calls": 7,
+  "proposals": [
+    {
+      "file": "src/lib/bug-report.ts",
+      "round": 1,
+      "title": "REQ-BUG-003: keeps text of exactly 1000 characters whole",
+      "code": "it(\"REQ-BUG-003: keeps text of exactly 1000 characters whole\", () => {\n  expect(codeBlock(\"x\".repeat(1000))).toBe(`\\`\\`\\`text\\n${\"x\".repeat(1000)}\\n\\`\\`\\``);\n});",
+      "claimed": [
+        "84c90063c2"
+      ],
+      "caught": [
+        "84c90063c2"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/bug-report.ts",
+      "round": 1,
+      "title": "REQ-BUG-001: lists exactly 5 flipped commits without saying there are more",
+      "code": "it(\"REQ-BUG-001: lists exactly 5 flipped commits without saying there are more\", () => {\n  const history = Array.from({ length: 5 }, (_, i) => [\n    historyEntry({ commitSha: `sha${i}`, status: \"passed\", startedAt: `2026-12-1${i}T10:00:00.000Z` }),\n    historyEntry({ commitSha: `sha${i}`, status: \"failed\", startedAt: `2026-12-1${i}T11:00:00.000Z` }),\n  ]).flat();\n  const body = draftBugReport(testDetail({ history })).body;\n  expect(body.match(/^- `sha/gm)).toHaveLength(5);\n  expect(body).not.toContain(\"- and \");\n});",
+      "claimed": [
+        "98d060943b"
+      ],
+      "caught": [
+        "98d060943b"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/bug-report.ts",
+      "round": 1,
+      "title": "REQ-BUG-001: suggests only the flaky-test label when the test has no suite",
+      "code": "it(\"REQ-BUG-001: suggests only the flaky-test label when the test has no suite\", () => {\n  expect(draftBugReport(testDetail({ suite: \"\" })).labels).toEqual([\"flaky-test\"]);\n});",
+      "claimed": [
+        "40d1a9499a"
+      ],
+      "caught": [
+        "40d1a9499a"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/bug-report.ts",
+      "round": 1,
+      "title": "REQ-DUP-004: ends the line after the shared terms when the bug has no link",
+      "code": "it(\"REQ-DUP-004: ends the line after the shared terms when the bug has no link\", () => {\n  const noLink: Match = { ...sampleMatch, bug: { ...sampleMatch.bug, url: null } };\n  expect(formatMatches([noLink], 1, [\"o/r\"]).endsWith(\"Shared terms: discount total, timeout.\")).toBe(true);\n});",
+      "claimed": [
+        "097c3b2a77"
+      ],
+      "caught": [
+        "097c3b2a77"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/bug-report.ts",
+      "round": 1,
+      "title": "REQ-BUG-001: adds nothing after the commit when the failure has no CI run link",
+      "code": "it(\"REQ-BUG-001: adds nothing after the commit when the failure has no CI run link\", () => {\n  const latestFailure = sampleFailure && { ...sampleFailure, runUrl: null };\n  expect(draftBugReport(testDetail({ latestFailure })).body).toContain(\"2026-12-12 on `ccccccc`.\\n\\n```text\");\n});",
+      "claimed": [
+        "ca056b63ed"
+      ],
+      "caught": [
+        "ca056b63ed"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/bug-report.ts",
+      "round": 1,
+      "title": "REQ-BUG-001: says when the latest failure has no message",
+      "code": "it(\"REQ-BUG-001: says when the latest failure has no message\", () => {\n  const latestFailure = sampleFailure && { ...sampleFailure, message: null };\n  expect(draftBugReport(testDetail({ latestFailure })).body).toContain(\"```text\\n(no message)\\n```\");\n});",
+      "claimed": [
+        "d9c4aa0fe9"
+      ],
+      "caught": [
+        "d9c4aa0fe9"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/bug-report.ts",
+      "round": 1,
+      "title": "REQ-BUG-002: separates the searched sources with commas in the duplicate section",
+      "code": "it(\"REQ-BUG-002: separates the searched sources with commas in the duplicate section\", () => {\n  expect(formatDuplicateSection({ matches: [], searched: 3, sources: [\"demo bugs\", \"o/r\"] })).toContain(\n    \"Searched 3 bugs in demo bugs, o/r.\",\n  );\n});",
+      "claimed": [
+        "6bfa174082"
+      ],
+      "caught": [
+        "6bfa174082"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/bug-report.ts",
+      "round": 1,
+      "title": "REQ-BUG-002: puts each possible duplicate on its own line",
+      "code": "it(\"REQ-BUG-002: puts each possible duplicate on its own line\", () => {\n  const second: Match = { ...sampleMatch, bug: { ...sampleMatch.bug, id: \"#13\", title: \"Checkout times out\", url: null } };\n  expect(formatDuplicateSection({ matches: [sampleMatch, second], searched: 16, sources: [\"o/r\"] })).toContain(\n    \"(open): 46% likely duplicate\\n- #13 Checkout times out (open): 46% likely duplicate\",\n  );\n});",
+      "claimed": [
+        "da712bba77"
+      ],
+      "caught": [
+        "da712bba77"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/bug-schemas.ts",
+      "round": 1,
+      "title": "a rejected repository argument explains the owner/name form with an example",
+      "code": "it(\"a rejected repository argument explains the owner/name form with an example\", () => {\n  const result = repoSchema.safeParse(\"flaky-test-radar\");\n  expect(result.success ? \"\" : result.error.issues[0]?.message).toBe(\n    \"A repository is owner/name, for example KhushKelowna/flaky-test-radar.\",\n  );\n});",
+      "claimed": [
+        "b48636a1f1"
+      ],
+      "caught": [
+        "b48636a1f1"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/config.ts",
+      "round": 1,
+      "title": "REQ-DUP-005: a bug file on its own turns off the demo bugs",
+      "code": "it(\"REQ-DUP-005: a bug file on its own turns off the demo bugs\", () => {\n  expect(parseConfig({ BUG_FILE: \"bugs.json\" }).useDemoBugs).toBe(false);\n});",
+      "claimed": [
+        "5cef70502f"
+      ],
+      "caught": [
+        "5cef70502f"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/config.ts",
+      "round": 1,
+      "title": "REQ-API-001: accepts an https radar URL",
+      "code": "it(\"REQ-API-001: accepts an https radar URL\", () => {\n  expect(parseConfig({ RADAR_URL: \"https://radar.example.com\" }).radarUrl).toBe(\"https://radar.example.com\");\n});",
+      "claimed": [
+        "c52a153f45",
+        "059aebdf17"
+      ],
+      "caught": [
+        "c52a153f45",
+        "059aebdf17"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/config.ts",
+      "round": 1,
+      "title": "REQ-API-001: drops every trailing slash from the radar URL",
+      "code": "it(\"REQ-API-001: drops every trailing slash from the radar URL\", () => {\n  expect(parseConfig({ RADAR_URL: \"http://localhost:3000///\" }).radarUrl).toBe(\"http://localhost:3000\");\n});",
+      "claimed": [
+        "835f68a8f7"
+      ],
+      "caught": [
+        "835f68a8f7"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/format.ts",
+      "round": 1,
+      "title": "reports no tests as left out when unscored tests are included",
+      "code": "it(\"reports no tests as left out when unscored tests are included\", () => {\n  const result = selectTests([projectTest({ score: null, label: null })], { limit: 10, includeUnscored: true });\n  expect(result.unscoredLeftOut).toBe(0);\n});",
+      "claimed": [
+        "4db71cc9d1",
+        "d573b9f06c"
+      ],
+      "caught": [
+        "4db71cc9d1",
+        "d573b9f06c"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/format.ts",
+      "round": 1,
+      "title": "REQ-TOOL-005: does not treat a pass and a skip on one commit as a flip",
+      "code": "it(\"REQ-TOOL-005: does not treat a pass and a skip on one commit as a flip\", () => {\n  const history = [\n    historyEntry({ commitSha: \"x1\", status: \"passed\" }),\n    historyEntry({ commitSha: \"x1\", status: \"skipped\" }),\n  ];\n  expect(flippedCommits(history)).toEqual([]);\n});",
+      "claimed": [
+        "b243202ed3"
+      ],
+      "caught": [
+        "b243202ed3"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/format.ts",
+      "round": 1,
+      "title": "REQ-TOOL-005: counts passes and failures separately for a commit",
+      "code": "it(\"REQ-TOOL-005: counts passes and failures separately for a commit\", () => {\n  const history = [\n    historyEntry({ commitSha: \"x1\", status: \"passed\" }),\n    historyEntry({ commitSha: \"x1\", status: \"passed\" }),\n    historyEntry({ commitSha: \"x1\", status: \"failed\" }),\n  ];\n  expect(flippedCommits(history)).toMatchObject([{ passed: 2, failed: 1 }]);\n});",
+      "claimed": [
+        "a4cbe84c21"
+      ],
+      "caught": [
+        "a4cbe84c21"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/format.ts",
+      "round": 1,
+      "title": "REQ-TOOL-005: takes the last run time and branch from the newest result, even if it is listed first",
+      "code": "it(\"REQ-TOOL-005: takes the last run time and branch from the newest result, even if it is listed first\", () => {\n  const history = [\n    historyEntry({ commitSha: \"x1\", status: \"passed\", branch: \"release\", startedAt: \"2026-12-11T10:00:00.000Z\" }),\n    historyEntry({ commitSha: \"x1\", status: \"failed\", branch: \"main\", startedAt: \"2026-12-10T10:00:00.000Z\" }),\n  ];\n  expect(flippedCommits(history)).toMatchObject([{ branch: \"release\", lastRunAt: \"2026-12-11T10:00:00.000Z\" }]);\n});",
+      "claimed": [
+        "b8fa0d8fb8"
+      ],
+      "caught": [
+        "b8fa0d8fb8"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    },
+    {
+      "file": "src/lib/format.ts",
+      "round": 1,
+      "title": "REQ-TOOL-005: keeps the first listed branch when two runs of a commit started at the same time",
+      "code": "it(\"REQ-TOOL-005: keeps the first listed branch when two runs of a commit started at the same time\", () => {\n  const history = [\n    historyEntry({ commitSha: \"x1\", status: \"passed\", branch: \"main\", startedAt: \"2026-12-10T10:00:00.000Z\" }),\n    historyEntry({ commitSha: \"x1\", status: \"failed\", branch: \"release\", startedAt: \"2026-12-10T10:00:00.000Z\" }),\n  ];\n  expect(flippedCommits(history)).toMatchObject([{ branch: \"main\" }]);\n});",
+      "claimed": [
+        "dbc72450e8"
+      ],
+      "caught": [
+        "b8fa0d8fb8",
+        "dbc72450e8"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/format.ts",
+      "round": 1,
+      "title": "leaves out the run link when the latest failure has none",
+      "code": "it(\"leaves out the run link when the latest failure has none\", () => {\n  const detail = testDetail({ latestFailure: { ...testDetail().latestFailure!, runUrl: null } });\n  expect(formatTestDetail(detail)).not.toContain(\"Run:\");\n});",
+      "claimed": [
+        "1fdf423f12"
+      ],
+      "caught": [
+        "1fdf423f12"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/format.ts",
+      "round": 1,
+      "title": "says there is no message when the latest failure has none",
+      "code": "it(\"says there is no message when the latest failure has none\", () => {\n  const detail = testDetail({ latestFailure: { ...testDetail().latestFailure!, message: null } });\n  expect(formatTestDetail(detail)).toContain(\"Latest failure 2026-12-12 on ccccccc: (no message)\");\n});",
+      "claimed": [
+        "7fbb42a613"
+      ],
+      "caught": [
+        "7fbb42a613"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/inputs.ts",
+      "round": 1,
+      "title": "REQ-TOOL-008: explains what a valid project slug looks like when rejecting one",
+      "code": "it(\"REQ-TOOL-008: explains what a valid project slug looks like when rejecting one\", () => {\n  const result = projectSlugSchema.safeParse(\"Demo Shop\");\n  expect(result.error?.issues[0]?.message).toBe(\"A project slug is lowercase letters, digits and hyphens.\");\n});",
+      "claimed": [
+        "4c844bc62a"
+      ],
+      "caught": [
+        "4c844bc62a"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/inputs.ts",
+      "round": 1,
+      "title": "REQ-TOOL-008: tells the caller to find project slugs with list_projects",
+      "code": "it(\"REQ-TOOL-008: tells the caller to find project slugs with list_projects\", () => {\n  expect(projectSlugSchema.description).toContain(\"list_projects\");\n});",
+      "claimed": [
+        "e31825e4a6"
+      ],
+      "caught": [
+        "e31825e4a6"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/inputs.ts",
+      "round": 1,
+      "title": "REQ-TOOL-008: tells the caller to get test IDs from list_flaky_tests",
+      "code": "it(\"REQ-TOOL-008: tells the caller to get test IDs from list_flaky_tests\", () => {\n  expect(testIdSchema.description).toContain(\"list_flaky_tests\");\n});",
+      "claimed": [
+        "3bd34c5cba"
+      ],
+      "caught": [
+        "3bd34c5cba"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/similarity.ts",
+      "round": 1,
+      "title": "REQ-DUP-004: a shared word written two ways is shown as it first appears",
+      "code": "it(\"REQ-DUP-004: a shared word written two ways is shown as it first appears\", () => {\n  const index = buildIndex([makeBug(\"1\", \"upload\")]);\n  const [match] = rankSimilar(index, \"uploading uploaded\", 5);\n  expect(match?.sharedTerms).toEqual([\"uploading\"]);\n});",
+      "claimed": [
+        "0fe5babc1a",
+        "98f91e0776"
+      ],
+      "caught": [
+        "0fe5babc1a",
+        "98f91e0776"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/similarity.ts",
+      "round": 1,
+      "title": "REQ-DUP-002: a rare shared word counts for more than a common one",
+      "code": "it(\"REQ-DUP-002: a rare shared word counts for more than a common one\", () => {\n  const index = buildIndex([\n    makeBug(\"common1\", \"checkout\"),\n    makeBug(\"common2\", \"checkout\"),\n    makeBug(\"common3\", \"checkout\"),\n    makeBug(\"rare\", \"zebra\"),\n  ]);\n  const [first] = rankSimilar(index, \"checkout zebra\", 5);\n  expect(first?.bug.id).toBe(\"rare\");\n});",
+      "claimed": [
+        "b302270411",
+        "a25ab8cf21"
+      ],
+      "caught": [
+        "b302270411",
+        "a25ab8cf21"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/similarity.ts",
+      "round": 1,
+      "title": "REQ-DUP-002: text made only of common words scores no bugs",
+      "code": "it(\"REQ-DUP-002: text made only of common words scores no bugs\", () => {\n  const index = buildIndex([makeBug(\"1\", \"checkout\")]);\n  expect(scoreAll(index, \"the and of\")).toEqual([]);\n});",
+      "claimed": [
+        "c93b258b3d",
+        "13a2a289df"
+      ],
+      "caught": [
+        "c93b258b3d",
+        "13a2a289df"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/similarity.ts",
+      "round": 1,
+      "title": "REQ-DUP-002: a bug with no meaningful words and no body is not scored",
+      "code": "it(\"REQ-DUP-002: a bug with no meaningful words and no body is not scored\", () => {\n  const index = buildIndex([makeBug(\"empty\", \"the and of\"), makeBug(\"real\", \"checkout\")]);\n  expect(scoreAll(index, \"checkout\").map((s) => s.bug.id)).toEqual([\"real\"]);\n});",
+      "claimed": [
+        "6576007bb6",
+        "0ef67ddc05",
+        "20b3b4860d",
+        "6b3c86574b",
+        "65ecc4caf1"
+      ],
+      "caught": [
+        "6576007bb6",
+        "0ef67ddc05",
+        "20b3b4860d",
+        "6b3c86574b",
+        "65ecc4caf1"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/similarity.ts",
+      "round": 1,
+      "title": "REQ-DUP-002: a missing body scores the same as an empty body",
+      "code": "it(\"REQ-DUP-002: a missing body scores the same as an empty body\", () => {\n  const [missing] = scoreAll(buildIndex([makeBug(\"1\", \"checkout timeout\", null)]), \"checkout timeout\");\n  const [empty] = scoreAll(buildIndex([makeBug(\"1\", \"checkout timeout\", \"\")]), \"checkout timeout\");\n  expect(missing?.score).toBe(empty?.score);\n});",
+      "claimed": [
+        "65ecc4caf1"
+      ],
+      "caught": [
+        "65ecc4caf1"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    },
+    {
+      "file": "src/lib/similarity.ts",
+      "round": 1,
+      "title": "REQ-DUP-002: stems words that have ss or is in the middle",
+      "code": "it(\"REQ-DUP-002: stems words that have ss or is in the middle\", () => {\n  expect([\"listed\", \"discussing\"].map(stem)).toEqual([\"list\", \"discuss\"]);\n});",
+      "claimed": [
+        "e7d2ece968"
+      ],
+      "caught": [
+        "e7d2ece968"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/similarity.ts",
+      "round": 1,
+      "title": "REQ-DUP-002: drops common words such as they, were, there and when",
+      "code": "it(\"REQ-DUP-002: drops common words such as they, were, there and when\", () => {\n  expect(words(\"They were there when this was broken\")).toEqual([\"broken\"]);\n});",
+      "claimed": [
+        "32a52377aa"
+      ],
+      "caught": [
+        "32a52377aa"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/similarity.ts",
+      "round": 1,
+      "title": "REQ-DUP-002: drops common words such as will, with, your and usually",
+      "code": "it(\"REQ-DUP-002: drops common words such as will, with, your and usually\", () => {\n  expect(words(\"It will usually crash with your file\")).toEqual([\"crash\", \"file\"]);\n});",
+      "claimed": [
+        "037bf3cf5d"
+      ],
+      "caught": [
+        "037bf3cf5d"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/triage.ts",
+      "round": 1,
+      "title": "REQ-CC-004: asks for the flaky test list with no branch argument when no branch is given",
+      "code": "it(\"REQ-CC-004: asks for the flaky test list with no branch argument when no branch is given\", () => {\n  expect(triagePrompt(\"demo-shop\")).toContain('list_flaky_tests with project \"demo-shop\" and limit 5.');\n});",
+      "claimed": [
+        "184ccc6a49"
+      ],
+      "caught": [
+        "184ccc6a49"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/triage.ts",
+      "round": 1,
+      "title": "REQ-CC-004: separates the introduction, the steps and the closing instruction with blank lines",
+      "code": "it(\"REQ-CC-004: separates the introduction, the steps and the closing instruction with blank lines\", () => {\n  const parts = triagePrompt(\"demo-shop\").split(\"\\n\\n\");\n  expect(parts).toHaveLength(3);\n  expect(parts[0]).toBe(\"Triage the flakiest test in project demo-shop (all branches) on Flaky Test Radar.\");\n  expect(parts[2]).toMatch(/^Do not file anything\\./);\n});",
+      "claimed": [
+        "43cc1e0a47",
+        "0ee00f3f61",
+        "d5847b00f8"
+      ],
+      "caught": [
+        "43cc1e0a47",
+        "bc1904db40",
+        "f98968eed7",
+        "358d5ed072",
+        "0ee00f3f61",
+        "d5847b00f8"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/triage.ts",
+      "round": 1,
+      "title": "REQ-CC-004: says to stop when no test has a score",
+      "code": "it(\"REQ-CC-004: says to stop when no test has a score\", () => {\n  expect(triagePrompt(\"demo-shop\")).toContain(\"If no test has a score, say so and stop.\");\n});",
+      "claimed": [
+        "bc1904db40"
+      ],
+      "caught": [
+        "bc1904db40"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    },
+    {
+      "file": "src/lib/triage.ts",
+      "round": 1,
+      "title": "REQ-CC-004: asks for the explanation to cover flipped commits, recency and the failure message",
+      "code": "it(\"REQ-CC-004: asks for the explanation to cover flipped commits, recency and the failure message\", () => {\n  expect(triagePrompt(\"demo-shop\")).toContain(\n    \"commits flipped, whether the flips are recent, and what the latest failure message points to.\",\n  );\n});",
+      "claimed": [
+        "f98968eed7"
+      ],
+      "caught": [
+        "f98968eed7"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    },
+    {
+      "file": "src/lib/triage.ts",
+      "round": 1,
+      "title": "REQ-CC-004: says to stop at a likely duplicate and suggest new evidence for it",
+      "code": "it(\"REQ-CC-004: says to stop at a likely duplicate and suggest new evidence for it\", () => {\n  expect(triagePrompt(\"demo-shop\")).toContain(\n    \"If there is a likely duplicate, stop there: link it and say what new evidence could be added to it.\",\n  );\n});",
+      "claimed": [
+        "358d5ed072"
+      ],
+      "caught": [
+        "358d5ed072"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    }
+  ],
+  "cannotCatch": [
+    {
+      "id": "e44145f632",
+      "file": "src/lib/similarity.ts",
+      "reason": "Splitting on single separator characters instead of runs only adds empty strings. The following filter removes every empty string (word.length > 0), so the output is identical for any input.",
+      "disproved": false
+    }
+  ]
+}

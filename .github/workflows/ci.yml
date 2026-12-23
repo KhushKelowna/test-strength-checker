@@ -31,6 +31,8 @@ jobs:
         run: npm test
       - name: Validate targets and results
         run: npm run validate
+      - name: Build the report page
+        run: npm run site
 
   # REQ-MEAS-006: every published number is measured again from scratch. No model calls (REQ-CI-002).
   reproduce:

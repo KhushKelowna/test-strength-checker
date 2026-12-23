@@ -1,0 +1,6 @@
+{
+  "key": "1c37bbd0f97a34750d1ba5d898bac26b2cf2a57df8a52d8857860e16e7bd182e",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-23T08:05:27.149Z",
+  "text": "{\"imports\":[],\"setup\":\"\",\"tests\":[],\"cannotCatch\":[{\"id\":\"9a3ad943a9\",\"reason\":\"With tag-value parsing off and XML validation rejecting a tag named \\\"#text\\\", the body text is always a string or absent. The change only passes undefined instead of null when it is absent, and trimMessage returns null for both, as your run of the type-only failure test on the changed copy indicates.\"}]}"
+}
