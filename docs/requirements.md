@@ -77,6 +77,15 @@ a real bug of that shape would too.
 - **REQ-AFTER-003** The score after covers the changes counted before. A new test file can make a
   change countable that used to stop a test file from loading; that never raises the score.
 
+## Report page (`REQ-SITE`)
+
+- **REQ-SITE-001** The page leads with the score before and after, over all targets together.
+- **REQ-SITE-002** It shows every file's score, and everything left out with the reason.
+- **REQ-SITE-003** It shows up to three examples per repo: the real line, the broken line and the
+  test that catches it. Examples are picked by rule, not by hand.
+- **REQ-SITE-004** It lists the changes Claude says cannot be caught, and says they still count.
+- **REQ-SITE-005** Every push to main publishes it to GitHub Pages.
+
 ## CI (`REQ-CI`)
 
 - **REQ-CI-001** Every pull request runs lint, type check, unit tests, validation and, for each target, a fresh
@@ -84,3 +93,5 @@ a real bug of that shape would too.
 - **REQ-CI-002** Nothing in pull request CI calls a model.
 - **REQ-CI-003** The "strengthen-live" label asks Claude for what is not recorded yet and commits the
   result to the pull request branch. The job that runs written tests cannot write to the repo.
+- **REQ-CI-004** Every Monday the newest code of each target is measured with its own tests, without a
+  model. The check fails when a score is more than 2 points below the recorded one.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyMutant, differences, formatScore, mutantId, rank, rankOf, readReport, score, textAt, type Mutant } from "./mutants.ts";
+import { applyMutant, differences, formatScore, hasDropped, mutantId, rank, rankOf, readReport, score, textAt, type Measurement, type Mutant } from "./mutants.ts";
 
 const SOURCE = "const a = 1;\nreturn a >= 2 ? 'x' : 'y';\n";
 const at = (line: number, from: number, to: number) => ({ start: { line, column: from }, end: { line, column: to } });
@@ -86,5 +86,18 @@ describe("differences", () => {
     const caught = report(raw("Killed"));
     expect(differences(slipped, caught)).toEqual(["caught: recorded 0, measured 1", "slipped: recorded 1, measured 0", expect.stringContaining("Now caught:")]);
     expect(differences(caught, slipped)).toContainEqual(expect.stringContaining("Now slips by:"));
+  });
+});
+
+describe("hasDropped", () => {
+  const at = (caught: number, slipped: number): Measurement => ({ target: "shop", commit: "c", totals: { caught, slipped, invalid: 0 }, files: {}, slipped: [] });
+  it("REQ-CI-004: allows a fall of exactly 2 points, not more", () => {
+    expect(hasDropped(at(90, 10), at(88, 12))).toBe(false);
+    expect(hasDropped(at(900, 100), at(879, 121))).toBe(true);
+    expect(hasDropped(at(90, 10), at(95, 5))).toBe(false);
+  });
+  it("REQ-CI-004: treats nothing left to measure as a fall", () => {
+    expect(hasDropped(at(90, 10), at(0, 0))).toBe(true);
+    expect(hasDropped(at(0, 0), at(0, 0))).toBe(false);
   });
 });

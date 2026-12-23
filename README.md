@@ -4,6 +4,9 @@
 would notice if that code were wrong. This checker finds out: it makes hundreds of small breaking
 changes to real code, one at a time, and counts how many the tests catch.
 
+**[See the report](https://khushkelowna.github.io/test-strength-checker/)**, with examples of bugs the tests
+would have missed.
+
 | Code measured | Breaking changes | Caught before | Caught with Claude's tests | Still slip by |
 | --- | --- | --- | --- | --- |
 | [flaky-test-radar](https://github.com/KhushKelowna/flaky-test-radar), scoring rules and report parsers | 336 | 83% | 96% | 13 |
@@ -48,3 +51,6 @@ npm run measure -- flaky-test-radar --after
 [StrykerJS](https://stryker-mutator.io/) makes the breaking changes. Claude runs through the
 Claude Code CLI on the owner's plan when a pull request gets the `strengthen-live` label. Everything
 else replays its recorded answers and costs nothing. Built with Claude Code.
+
+Every Monday a check measures the newest code of each repo with its own tests. It fails if a score
+falls more than 2 points below the recorded one, which usually means new code arrived without tests.

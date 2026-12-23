@@ -1,7 +1,7 @@
 node_modules/
-coverage/
-dist/
-reports/
-.cache/
-site/
+/coverage/
+/dist/
+/reports/
+/.cache/
+/site/
 .stryker-tmp/
