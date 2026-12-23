@@ -51,3 +51,8 @@ jobs:
         run: npm run target:setup -- ${{ matrix.target }}
       - name: Measure again and compare
         run: npm run measure -- ${{ matrix.target }} --check
+      # REQ-PROVE-008: Claude's recorded answers, with every test proven again.
+      - name: Prove the written tests again
+        run: npm run strengthen -- ${{ matrix.target }} --check
+      - name: Measure with the new tests and compare
+        run: npm run measure -- ${{ matrix.target }} --after --check
