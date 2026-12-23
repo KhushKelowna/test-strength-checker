@@ -1,0 +1,6 @@
+{
+  "key": "877ba84ed59831f69879a0dfc29bd12e60c575a86c4d9ddb7b92b7c737d08234",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-23T08:11:52.110Z",
+  "text": "{\"imports\":[{\"from\":\"./bug-schemas\",\"names\":[\"repoSchema\"]}],\"setup\":\"\",\"tests\":[{\"title\":\"a rejected repository argument explains the owner/name form with an example\",\"code\":\"it(\\\"a rejected repository argument explains the owner/name form with an example\\\", () => {\\n  const result = repoSchema.safeParse(\\\"flaky-test-radar\\\");\\n  expect(result.success ? \\\"\\\" : result.error.issues[0]?.message).toBe(\\n    \\\"A repository is owner/name, for example KhushKelowna/flaky-test-radar.\\\",\\n  );\\n});\",\"catches\":[\"b48636a1f1\"]}],\"cannotCatch\":[]}"
+}

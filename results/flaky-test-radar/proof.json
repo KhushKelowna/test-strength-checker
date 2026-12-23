@@ -1,0 +1,540 @@
+{
+  "target": "flaky-test-radar",
+  "commit": "ac0772bd7ab6281a47c2978cf231aae1ed45c413",
+  "model": "claude-sonnet-5-6",
+  "calls": 6,
+  "proposals": [
+    {
+      "file": "src/lib/flaky-score.ts",
+      "round": 1,
+      "title": "REQ-SCORE-011: counts a run that started exactly now",
+      "code": "it(\"REQ-SCORE-011: counts a run that started exactly now\", () => {\n  const results = [runAgedDays(\"a\", \"passed\", 0), runAgedDays(\"a\", \"failed\", 0)];\n  expect(computeFlakyScore(results, BOUNDARY_NOW)).toMatchObject({ countedResults: 2, flippedCommits: 1 });\n});",
+      "claimed": [
+        "8fce1a172f"
+      ],
+      "caught": [
+        "8fce1a172f"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/flaky-score.ts",
+      "round": 1,
+      "title": "REQ-SCORE-006: weighs a commit last run exactly 7 days ago twice",
+      "code": "it(\"REQ-SCORE-006: weighs a commit last run exactly 7 days ago twice\", () => {\n  const results = [\n    runAgedDays(\"a\", \"passed\", 7), runAgedDays(\"a\", \"failed\", 7),\n    runAgedDays(\"b\", \"passed\", 20), runAgedDays(\"b\", \"passed\", 20),\n    runAgedDays(\"c\", \"passed\", 20), runAgedDays(\"c\", \"passed\", 20),\n  ];\n  expect(computeFlakyScore(results, BOUNDARY_NOW).score).toBe(0.5);\n});",
+      "claimed": [
+        "52af60fc33"
+      ],
+      "caught": [
+        "52af60fc33"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/junit.ts",
+      "round": 1,
+      "title": "falls back to the testsuite name when classname is empty",
+      "code": "it(\"falls back to the testsuite name when classname is empty\", () => {\n  const xml = `<testsuite name=\"cart\"><testcase classname=\"\" name=\"adds item\"/></testsuite>`;\n  expect(parseJUnit(xml)[0].suite).toBe(\"cart\");\n});",
+      "claimed": [
+        "5f8f89b897",
+        "c81eaf6013",
+        "243c3bf183",
+        "9d373e41f2"
+      ],
+      "caught": [
+        "5f8f89b897",
+        "c81eaf6013",
+        "243c3bf183",
+        "9d373e41f2"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/junit.ts",
+      "round": 1,
+      "title": "keeps a numeric failure body as message text",
+      "code": "it(\"keeps a numeric failure body as message text\", () => {\n  const xml = `<testsuite name=\"s\"><testcase name=\"t\"><failure>404</failure></testcase></testsuite>`;\n  expect(parseJUnit(xml)[0].failureMessage).toBe(\"404\");\n});",
+      "claimed": [
+        "580d48b80f"
+      ],
+      "caught": [
+        "580d48b80f"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/junit.ts",
+      "round": 1,
+      "title": "reads the failure body when the element has other attributes but no message",
+      "code": "it(\"reads the failure body when the element has other attributes but no message\", () => {\n  const xml = `<testsuite name=\"s\"><testcase name=\"t\"><failure type=\"AssertionError\">expected 1 to be 2</failure></testcase></testsuite>`;\n  expect(parseJUnit(xml)[0].failureMessage).toBe(\"expected 1 to be 2\");\n});",
+      "claimed": [
+        "3b38c5e416",
+        "6900b0a905",
+        "a7715a6e20",
+        "3b80cd862d"
+      ],
+      "caught": [
+        "3b38c5e416",
+        "6900b0a905",
+        "a7715a6e20",
+        "3b80cd862d"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/junit.ts",
+      "round": 1,
+      "title": "reports no message for a failure that has only a type",
+      "code": "it(\"reports no message for a failure that has only a type\", () => {\n  const xml = `<testsuite name=\"s\"><testcase name=\"t\"><failure type=\"AssertionError\"/></testcase></testsuite>`;\n  expect(parseJUnit(xml)[0]).toMatchObject({ status: \"failed\", failureMessage: null });\n});",
+      "claimed": [
+        "9a3ad943a9"
+      ],
+      "caught": [],
+      "verdict": "catches nothing",
+      "detail": "passed on every broken copy"
+    },
+    {
+      "file": "src/lib/parsers/junit.ts",
+      "round": 1,
+      "title": "reports no duration for a negative time",
+      "code": "it(\"reports no duration for a negative time\", () => {\n  const xml = `<testsuite name=\"s\"><testcase name=\"t\" time=\"-1\"/></testsuite>`;\n  expect(parseJUnit(xml)[0].durationMs).toBeNull();\n});",
+      "claimed": [
+        "ab0e1208db",
+        "fd3ac56544",
+        "6bbab39b15"
+      ],
+      "caught": [
+        "ab0e1208db",
+        "fd3ac56544",
+        "6bbab39b15"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/junit.ts",
+      "round": 1,
+      "title": "keeps a time of zero as a zero duration",
+      "code": "it(\"keeps a time of zero as a zero duration\", () => {\n  const xml = `<testsuite name=\"s\"><testcase name=\"t\" time=\"0\"/></testsuite>`;\n  expect(parseJUnit(xml)[0].durationMs).toBe(0);\n});",
+      "claimed": [
+        "7958fc3791"
+      ],
+      "caught": [
+        "7958fc3791"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/junit.ts",
+      "round": 1,
+      "title": "uses empty strings when neither the suite nor the testcase is named",
+      "code": "it(\"uses empty strings when neither the suite nor the testcase is named\", () => {\n  const xml = `<testsuite><testcase time=\"1\"/></testsuite>`;\n  expect(parseJUnit(xml)[0]).toMatchObject({ suite: \"\", name: \"\" });\n});",
+      "claimed": [
+        "cb393fad40",
+        "30110b70e4"
+      ],
+      "caught": [
+        "cb393fad40",
+        "30110b70e4"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/junit.ts",
+      "round": 1,
+      "title": "rejects a testsuites root that holds only text as not a JUnit report",
+      "code": "it(\"rejects a testsuites root that holds only text as not a JUnit report\", () => {\n  expect(() => parseJUnit(\"<testsuites>build failed</testsuites>\")).toThrow(/testsuites or testsuite/);\n});",
+      "claimed": [
+        "c29877948d",
+        "50f9f729c9"
+      ],
+      "caught": [
+        "c29877948d",
+        "50f9f729c9"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/playwright.ts",
+      "round": 1,
+      "title": "rejects an unknown result status and names it",
+      "code": "it(\"rejects an unknown result status and names it\", () => {\n  expect(() => parsePlaywright(reportWith({ status: \"exploded\" }))).toThrow('Unknown Playwright result status \"exploded\".');\n});",
+      "claimed": [
+        "231aa7ed14",
+        "8b42cefc76"
+      ],
+      "caught": [
+        "231aa7ed14",
+        "8b42cefc76"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/playwright.ts",
+      "round": 1,
+      "title": "reports a null duration when the result has none",
+      "code": "it(\"reports a null duration when the result has none\", () => {\n  expect(parsePlaywright(reportWith({ status: \"passed\" }))[0].durationMs).toBeNull();\n});",
+      "claimed": [
+        "f93bfeee90"
+      ],
+      "caught": [
+        "f93bfeee90"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/playwright.ts",
+      "round": 1,
+      "title": "gives no failure message to a passed result that carries an error",
+      "code": "it(\"gives no failure message to a passed result that carries an error\", () => {\n  const json = reportWith({ status: \"passed\", error: { message: \"leftover warning\" } });\n  expect(parsePlaywright(json)[0].failureMessage).toBeNull();\n});",
+      "claimed": [
+        "4818844c4d"
+      ],
+      "caught": [
+        "4818844c4d"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/playwright.ts",
+      "round": 1,
+      "title": "rejects an error message that is not text",
+      "code": "it(\"rejects an error message that is not text\", () => {\n  const json = reportWith({ status: \"passed\", error: { message: 42 } });\n  expect(() => parsePlaywright(json)).toThrow(ReportParseError);\n});",
+      "claimed": [
+        "c189d3a04f"
+      ],
+      "caught": [
+        "c189d3a04f",
+        "1876ba9ad2",
+        "d7c22af146",
+        "de924487dd",
+        "53973a6871"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/playwright.ts",
+      "round": 1,
+      "title": "rejects a duration that is not a number",
+      "code": "it(\"rejects a duration that is not a number\", () => {\n  const json = reportWith({ status: \"passed\", duration: \"12\" });\n  expect(() => parsePlaywright(json)).toThrow(ReportParseError);\n});",
+      "claimed": [
+        "1876ba9ad2",
+        "de924487dd"
+      ],
+      "caught": [
+        "1876ba9ad2",
+        "d7c22af146",
+        "de924487dd",
+        "53973a6871"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    },
+    {
+      "file": "src/lib/parsers/playwright.ts",
+      "round": 1,
+      "title": "rejects a spec that has no title",
+      "code": "it(\"rejects a spec that has no title\", () => {\n  const json = JSON.stringify({\n    suites: [{ title: \"a.spec.ts\", specs: [{ tests: [{ results: [{ status: \"passed\" }] }] }] }],\n  });\n  expect(() => parsePlaywright(json)).toThrow(ReportParseError);\n});",
+      "claimed": [
+        "d7c22af146"
+      ],
+      "caught": [
+        "d7c22af146",
+        "53973a6871"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    },
+    {
+      "file": "src/lib/parsers/playwright.ts",
+      "round": 1,
+      "title": "rejects a test entry that has no results list",
+      "code": "it(\"rejects a test entry that has no results list\", () => {\n  const json = JSON.stringify({ suites: [{ title: \"a.spec.ts\", specs: [{ title: \"works\", tests: [{}] }] }] });\n  expect(() => parsePlaywright(json)).toThrow(ReportParseError);\n});",
+      "claimed": [
+        "de924487dd"
+      ],
+      "caught": [
+        "d7c22af146",
+        "de924487dd",
+        "53973a6871"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    },
+    {
+      "file": "src/lib/parsers/playwright.ts",
+      "round": 1,
+      "title": "rejects a suite that has no title",
+      "code": "it(\"rejects a suite that has no title\", () => {\n  const json = JSON.stringify({\n    suites: [{ file: \"a.spec.ts\", specs: [{ title: \"works\", tests: [{ results: [{ status: \"passed\" }] }] }] }],\n  });\n  expect(() => parsePlaywright(json)).toThrow(ReportParseError);\n});",
+      "claimed": [
+        "53973a6871"
+      ],
+      "caught": [
+        "53973a6871"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    },
+    {
+      "file": "src/lib/parsers/playwright.ts",
+      "round": 1,
+      "title": "reads tests from a suite that only contains nested suites",
+      "code": "it(\"reads tests from a suite that only contains nested suites\", () => {\n  const spec = { title: \"works\", tests: [{ results: [{ status: \"passed\" }] }] };\n  const json = JSON.stringify({ suites: [{ title: \"a.spec.ts\", suites: [{ title: \"group\", specs: [spec] }] }] });\n  expect(parsePlaywright(json).map((r) => r.suite)).toEqual([\"a.spec.ts › group\"]);\n});",
+      "claimed": [
+        "89abf2cd1c"
+      ],
+      "caught": [
+        "89abf2cd1c"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/playwright.ts",
+      "round": 1,
+      "title": "gives no failure message when a failed result has an empty errors list",
+      "code": "it(\"gives no failure message when a failed result has an empty errors list\", () => {\n  const json = reportWith({ status: \"failed\", errors: [] });\n  expect(parsePlaywright(json)[0].failureMessage).toBeNull();\n});",
+      "claimed": [
+        "35cee3ec07"
+      ],
+      "caught": [
+        "35cee3ec07"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/playwright.ts",
+      "round": 1,
+      "title": "says the input is invalid JSON when it cannot be parsed",
+      "code": "it(\"says the input is invalid JSON when it cannot be parsed\", () => {\n  expect(() => parsePlaywright(\"{not json\")).toThrow(\"Invalid JSON.\");\n});",
+      "claimed": [
+        "bf8870f442",
+        "eb38ec2d75"
+      ],
+      "caught": [
+        "bf8870f442",
+        "eb38ec2d75"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/playwright.ts",
+      "round": 1,
+      "title": "counts an interrupted result as failed",
+      "code": "it(\"counts an interrupted result as failed\", () => {\n  expect(parsePlaywright(reportWith({ status: \"interrupted\" }))[0].status).toBe(\"failed\");\n});",
+      "claimed": [
+        "b6065a7e43"
+      ],
+      "caught": [
+        "b6065a7e43"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/types.ts",
+      "round": 1,
+      "title": "gives no failure message when the message is null",
+      "code": "it(\"gives no failure message when the message is null\", () => {\n  expect(trimMessage(null)).toBeNull();\n});",
+      "claimed": [
+        "8a3e5a0467",
+        "112ab60d77",
+        "c9396cb424"
+      ],
+      "caught": [
+        "8a3e5a0467",
+        "112ab60d77",
+        "c9396cb424"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/types.ts",
+      "round": 1,
+      "title": "gives no failure message when the message is undefined",
+      "code": "it(\"gives no failure message when the message is undefined\", () => {\n  expect(trimMessage(undefined)).toBeNull();\n});",
+      "claimed": [
+        "112ab60d77",
+        "c9396cb424",
+        "fc356f60a1"
+      ],
+      "caught": [
+        "112ab60d77",
+        "c9396cb424",
+        "fc356f60a1"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/types.ts",
+      "round": 1,
+      "title": "gives no failure message when the message is only whitespace",
+      "code": "it(\"gives no failure message when the message is only whitespace\", () => {\n  expect(trimMessage(\"  \\n\\t \")).toBeNull();\n});",
+      "claimed": [
+        "3cb0b725c9",
+        "94f7bb3e25"
+      ],
+      "caught": [
+        "3cb0b725c9",
+        "2b32ac2d01",
+        "94f7bb3e25"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/parsers/types.ts",
+      "round": 1,
+      "title": "removes surrounding whitespace from a failure message",
+      "code": "it(\"removes surrounding whitespace from a failure message\", () => {\n  expect(trimMessage(\"  expected 1 to be 2\\n\")).toBe(\"expected 1 to be 2\");\n});",
+      "claimed": [
+        "2b32ac2d01"
+      ],
+      "caught": [
+        "2b32ac2d01"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    },
+    {
+      "file": "src/lib/parsers/types.ts",
+      "round": 1,
+      "title": "rejects an empty report with an error named ReportParseError",
+      "code": "it(\"rejects an empty report with an error named ReportParseError\", () => {\n  expect(() => requireResults([])).toThrow(\n    expect.objectContaining({ name: \"ReportParseError\" }),\n  );\n});",
+      "claimed": [
+        "6b7bd025b8"
+      ],
+      "caught": [
+        "6b7bd025b8"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/ranking.ts",
+      "round": 1,
+      "title": "REQ-MOB-009: keeps upper case first when the names already arrive in that order",
+      "code": "it(\"REQ-MOB-009: keeps upper case first when the names already arrive in that order\", () => {\n  const items = [{ name: \"Demo\", id: 2 }, { name: \"demo\", id: 1 }];\n  expect(sortByName(items).map((p) => p.id)).toEqual([2, 1]);\n});",
+      "claimed": [
+        "fb5114b435"
+      ],
+      "caught": [
+        "fb5114b435"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    },
+    {
+      "file": "src/lib/ranking.ts",
+      "round": 1,
+      "title": "keeps items with exactly the same name in the order they were given",
+      "code": "it(\"keeps items with exactly the same name in the order they were given\", () => {\n  const items = [{ name: \"demo\", id: 1 }, { name: \"demo\", id: 2 }];\n  expect(sortByName(items).map((p) => p.id)).toEqual([1, 2]);\n});",
+      "claimed": [
+        "82623fe36f",
+        "fb5114b435"
+      ],
+      "caught": [
+        "82623fe36f",
+        "fb5114b435"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    }
+  ],
+  "cannotCatch": [
+    {
+      "id": "59aaa209e0",
+      "file": "src/lib/flaky-score.ts",
+      "reason": "Skipped runs are dropped earlier, so the change only swaps which internal flag records passes and which records failures. The flags are only read together (passed && failed), so every output is identical.",
+      "disproved": false
+    },
+    {
+      "id": "4945b9c204",
+      "file": "src/lib/parsers/junit.ts",
+      "reason": "Parsed attributes are always strings or missing. A missing one passes the remaining `!== \"\"` check and is still returned as undefined.",
+      "disproved": false
+    },
+    {
+      "id": "d2e236f02d",
+      "file": "src/lib/parsers/junit.ts",
+      "reason": "Only a string or a parsed element object (or undefined) reaches this check after the string case. Objects are truthy and undefined is falsy and not an object, so `||` gives the same result as `&&`.",
+      "disproved": false
+    },
+    {
+      "id": "f1f7f3c68f",
+      "file": "src/lib/parsers/junit.ts",
+      "reason": "The only non-object that can get here is undefined, when there are no failures, and that call happens only if line 55 is also changed. With this single change, every value reaching the check is an element object.",
+      "disproved": false
+    },
+    {
+      "id": "f2c0c7dfec",
+      "file": "src/lib/parsers/junit.ts",
+      "reason": "Any truthy value left after the string case is already an object, so the type check never changes the outcome.",
+      "disproved": false
+    },
+    {
+      "id": "120350187e",
+      "file": "src/lib/parsers/junit.ts",
+      "reason": "Without the early return, a missing time becomes Number(undefined), which is NaN, and the function still returns null.",
+      "disproved": false
+    },
+    {
+      "id": "7cff010528",
+      "file": "src/lib/parsers/junit.ts",
+      "reason": "With no failures, messageOf receives undefined and returns null, which is the same as the other branch.",
+      "disproved": false
+    },
+    {
+      "id": "81e6f0e351",
+      "file": "src/lib/parsers/junit.ts",
+      "reason": "Always calling messageOf gives null for a testcase with no failures, because failures[0] is undefined.",
+      "disproved": false
+    },
+    {
+      "id": "9a3ad943a9",
+      "file": "src/lib/parsers/junit.ts",
+      "reason": "With tag-value parsing off and XML validation rejecting a tag named \"#text\", the body text is always a string or absent. The change only passes undefined instead of null when it is absent, and trimMessage returns null for both, as your run of the type-only failure test on the changed copy indicates.",
+      "disproved": false
+    },
+    {
+      "id": "1959853bb6",
+      "file": "src/lib/ranking.ts",
+      "reason": "This comparison is reached only when a.name < b.name is false, and the change only swaps results between 0 and 1. Node's (V8) array sort only checks whether the comparator result is negative, so the sorted output is the same.",
+      "disproved": false
+    },
+    {
+      "id": "214c83b5e8",
+      "file": "src/lib/ranking.ts",
+      "reason": "The change only makes identical names return 1 instead of 0. Node's (V8) array sort treats both as \"not negative\", so the sorted output is the same.",
+      "disproved": false
+    },
+    {
+      "id": "fa251dbafb",
+      "file": "src/lib/ranking.ts",
+      "reason": "The change makes the later-sorting name return 0 instead of 1. Node's (V8) array sort treats both as \"not negative\", so the sorted output is the same.",
+      "disproved": false
+    },
+    {
+      "id": "fcbe7fdc1b",
+      "file": "src/lib/ranking.ts",
+      "reason": "The change only makes identical names return 1 instead of 0. Node's (V8) array sort treats both as \"not negative\", so the sorted output is the same.",
+      "disproved": false
+    }
+  ]
+}

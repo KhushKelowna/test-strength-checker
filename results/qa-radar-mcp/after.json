@@ -1,0 +1,69 @@
+{
+  "target": "qa-radar-mcp",
+  "commit": "82ca62d0fdfbd23d51c50aadfd8f23fb94677e43",
+  "totals": {
+    "caught": 550,
+    "slipped": 1,
+    "invalid": 0
+  },
+  "files": {
+    "src/lib/bug-report.ts": {
+      "caught": 114,
+      "slipped": 0,
+      "invalid": 0
+    },
+    "src/lib/bug-schemas.ts": {
+      "caught": 51,
+      "slipped": 0,
+      "invalid": 0
+    },
+    "src/lib/config.ts": {
+      "caught": 50,
+      "slipped": 0,
+      "invalid": 0
+    },
+    "src/lib/format.ts": {
+      "caught": 148,
+      "slipped": 0,
+      "invalid": 0
+    },
+    "src/lib/inputs.ts": {
+      "caught": 15,
+      "slipped": 0,
+      "invalid": 0
+    },
+    "src/lib/radar-schemas.ts": {
+      "caught": 10,
+      "slipped": 0,
+      "invalid": 0
+    },
+    "src/lib/similarity.ts": {
+      "caught": 144,
+      "slipped": 1,
+      "invalid": 0
+    },
+    "src/lib/triage.ts": {
+      "caught": 18,
+      "slipped": 0,
+      "invalid": 0
+    }
+  },
+  "slipped": [
+    {
+      "id": "e44145f632",
+      "file": "src/lib/similarity.ts",
+      "kind": "Regex",
+      "start": {
+        "line": 55,
+        "column": 12
+      },
+      "end": {
+        "line": 55,
+        "column": 24
+      },
+      "replacement": "/[^a-z0-9]/",
+      "original": "/[^a-z0-9]+/",
+      "covered": true
+    }
+  ]
+}

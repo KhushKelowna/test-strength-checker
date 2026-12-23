@@ -1,0 +1,6 @@
+{
+  "key": "01672c483e05e9c63cefc27ba186c869102cd84b3d9738655d58aaaa0f609727",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-23T08:12:45.791Z",
+  "text": "{\"imports\":[{\"from\":\"./inputs\",\"names\":[\"projectSlugSchema\",\"testIdSchema\"]}],\"setup\":\"\",\"tests\":[{\"title\":\"REQ-TOOL-008: explains what a valid project slug looks like when rejecting one\",\"code\":\"it(\\\"REQ-TOOL-008: explains what a valid project slug looks like when rejecting one\\\", () => {\\n  const result = projectSlugSchema.safeParse(\\\"Demo Shop\\\");\\n  expect(result.error?.issues[0]?.message).toBe(\\\"A project slug is lowercase letters, digits and hyphens.\\\");\\n});\",\"catches\":[\"4c844bc62a\"]},{\"title\":\"REQ-TOOL-008: tells the caller to find project slugs with list_projects\",\"code\":\"it(\\\"REQ-TOOL-008: tells the caller to find project slugs with list_projects\\\", () => {\\n  expect(projectSlugSchema.description).toContain(\\\"list_projects\\\");\\n});\",\"catches\":[\"e31825e4a6\"]},{\"title\":\"REQ-TOOL-008: tells the caller to get test IDs from list_flaky_tests\",\"code\":\"it(\\\"REQ-TOOL-008: tells the caller to get test IDs from list_flaky_tests\\\", () => {\\n  expect(testIdSchema.description).toContain(\\\"list_flaky_tests\\\");\\n});\",\"catches\":[\"3bd34c5cba\"]}],\"cannotCatch\":[]}"
+}

@@ -1,0 +1,912 @@
+{
+  "target": "quality-scorecard",
+  "commit": "af751bd219130c28e7759476c933fb1271bb9f37",
+  "model": "claude-sonnet-5-6",
+  "calls": 6,
+  "proposals": [
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-QM-002: a defect opened as the week starts and closed as it ends counts as opened and still open",
+      "code": "it(\"REQ-QM-002: a defect opened as the week starts and closed as it ends counts as opened and still open\", () => {\n  const m = defects(\"2026-12-14T00:00:00Z\", \"2026-12-21T00:00:00Z\");\n  expect(m?.value).toBe(1);\n  expect(m?.detail).toEqual({ stillOpen: 1 });\n});",
+      "claimed": [
+        "8a7734c70f",
+        "1af7eb4325",
+        "a568c6c151"
+      ],
+      "caught": [
+        "8a7734c70f",
+        "1af7eb4325",
+        "a568c6c151"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-QM-002: an unclosed defect is still open, with no note when every repo tracks defects",
+      "code": "it(\"REQ-QM-002: an unclosed defect is still open, with no note when every repo tracks defects\", () => {\n  const m = defects(\"2026-12-16T00:00:00Z\", null);\n  expect(m?.detail).toEqual({ stillOpen: 1 });\n  expect(m?.note).toBeUndefined();\n});",
+      "claimed": [
+        "584a0aee00",
+        "7e964c1b05",
+        "fafc301ea2"
+      ],
+      "caught": [
+        "584a0aee00",
+        "7e964c1b05",
+        "fafc301ea2"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-QM-002: a defect opened as the next week begins is not counted",
+      "code": "it(\"REQ-QM-002: a defect opened as the next week begins is not counted\", () => {\n  const m = defects(\"2026-12-21T00:00:00Z\", null);\n  expect(m?.value).toBe(0);\n  expect(m?.detail).toEqual({ stillOpen: 0 });\n});",
+      "claimed": [
+        "574bf3c9fd",
+        "32d63663bf",
+        "676e6b6e01"
+      ],
+      "caught": [
+        "574bf3c9fd",
+        "32d63663bf",
+        "676e6b6e01"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-RPT-003: a lead time median over exactly three deployments is not a low sample",
+      "code": "it(\"REQ-RPT-003: a lead time median over exactly three deployments is not a low sample\", () => {\n  const prs = [mkPr(1, \"2026-12-15T01:00:00Z\"), mkPr(2, \"2026-12-15T02:00:00Z\"), mkPr(3, \"2026-12-15T03:00:00Z\")];\n  expect(calc(mkSnap([mkRepo(\"app\", prs)]))[\"lead-time-hours\"]?.lowSample).toBe(false);\n});",
+      "claimed": [
+        "6bdc29b656"
+      ],
+      "caught": [
+        "6bdc29b656"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-RPT-003: a lead time median over two deployments is a low sample",
+      "code": "it(\"REQ-RPT-003: a lead time median over two deployments is a low sample\", () => {\n  const prs = [mkPr(1, \"2026-12-15T01:00:00Z\"), mkPr(2, \"2026-12-15T02:00:00Z\")];\n  expect(calc(mkSnap([mkRepo(\"app\", prs)]))[\"lead-time-hours\"]?.lowSample).toBe(true);\n});",
+      "claimed": [
+        "c62db2d225"
+      ],
+      "caught": [
+        "c62db2d225"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "shows the radar's reason when the radar was not collected",
+      "code": "it(\"shows the radar's reason when the radar was not collected\", () => {\n  const m = calc(mkSnap([mkRepo(\"app\")], { radar: { collected: false, reason: \"radar down\" } }));\n  expect(m[\"flaky-rate\"]?.note).toBe(\"radar down\");\n  expect(m[\"unscored-share\"]?.note).toBe(\"radar down\");\n});",
+      "claimed": [
+        "a73187f5ab"
+      ],
+      "caught": [
+        "a73187f5ab",
+        "d3342811e6",
+        "b26bf7c495",
+        "bcf385407d"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-RPT-003: a flaky rate over exactly five scored tests is not a low sample",
+      "code": "it(\"REQ-RPT-003: a flaky rate over exactly five scored tests is not a low sample\", () => {\n  const tests = [\"1\", \"2\", \"3\", \"4\", \"5\"].map((testId) => ({ project: \"p\", testId, score: 0, label: \"Stable\" as const }));\n  const m = calc(mkSnap([mkRepo(\"app\")], { radar: { collected: true, readAt: \"2026-12-20T00:00:00Z\", tests } }));\n  expect(m[\"flaky-rate\"]?.lowSample).toBe(false);\n});",
+      "claimed": [
+        "584114aa79",
+        "63f672882a"
+      ],
+      "caught": [
+        "584114aa79",
+        "63f672882a"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-QM-006: an empty radar has no unscored share",
+      "code": "it(\"REQ-QM-006: an empty radar has no unscored share\", () => {\n  const m = calc(mkSnap([mkRepo(\"app\")], { radar: { collected: true, readAt: \"2026-12-20T00:00:00Z\", tests: [] } }));\n  expect(m[\"unscored-share\"]?.value).toBeNull();\n  expect(m[\"unscored-share\"]?.note).toBe(\"the radar has no tests\");\n});",
+      "claimed": [
+        "e652018a3b"
+      ],
+      "caught": [
+        "e652018a3b",
+        "bdf9bcf4e9",
+        "f13149fc68"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-RPT-003: an unscored share over one test is a low sample",
+      "code": "it(\"REQ-RPT-003: an unscored share over one test is a low sample\", () => {\n  const tests = [{ project: \"p\", testId: \"1\", score: null, label: null }];\n  const m = calc(mkSnap([mkRepo(\"app\")], { radar: { collected: true, readAt: \"2026-12-20T00:00:00Z\", tests } }));\n  expect(m[\"unscored-share\"]?.lowSample).toBe(true);\n});",
+      "claimed": [
+        "b7a5ebff80"
+      ],
+      "caught": [
+        "b7a5ebff80"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "shows the automation reason when automation facts were not collected",
+      "code": "it(\"shows the automation reason when automation facts were not collected\", () => {\n  const m = calc(mkSnap([mkRepo(\"app\"), mkRepo(\"e2e\")], { automation: { collected: false, reason: \"no checkout\" } }));\n  expect(m[\"automation-coverage\"]?.note).toBe(\"no checkout\");\n});",
+      "claimed": [
+        "9617c3a911"
+      ],
+      "caught": [
+        "9617c3a911",
+        "7c6666c99c",
+        "80e880b8d5",
+        "899e5ad354",
+        "a32ce1a1fa"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-QM-006: with no designed cases there is no automation coverage",
+      "code": "it(\"REQ-QM-006: with no designed cases there is no automation coverage\", () => {\n  const m = calc(mkSnap([mkRepo(\"app\")], { automation: { collected: true, commit: \"abc\", designed: [], automated: [] } }));\n  expect(m[\"automation-coverage\"]?.value).toBeNull();\n  expect(m[\"automation-coverage\"]?.note).toBe(\"no designed cases\");\n});",
+      "claimed": [
+        "a1eddb77de"
+      ],
+      "caught": [
+        "a1eddb77de",
+        "d75cb06387"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-QM-003: P1 coverage looks only at P1 cases, and five cases are not a low sample",
+      "code": "it(\"REQ-QM-003: P1 coverage looks only at P1 cases, and five cases are not a low sample\", () => {\n  const designed = [\n    { id: \"A\", priority: \"P1\" as const },\n    { id: \"B\", priority: \"P1\" as const },\n    { id: \"C\", priority: \"P2\" as const },\n    { id: \"D\", priority: \"P2\" as const },\n    { id: \"E\", priority: \"P3\" as const },\n  ];\n  const m = calc(mkSnap([mkRepo(\"app\")], { automation: { collected: true, commit: \"abc\", designed, automated: [\"A\", \"B\"] } }));\n  expect(m[\"automation-coverage\"]?.lowSample).toBe(false);\n  expect(m[\"p1-automation-coverage\"]?.value).toBe(1);\n  expect(m[\"p1-automation-coverage\"]?.n).toBe(2);\n});",
+      "claimed": [
+        "2cdb66fef6",
+        "b57ef04b48",
+        "721308dc87",
+        "c5f0b62ae3"
+      ],
+      "caught": [
+        "2cdb66fef6",
+        "b57ef04b48",
+        "721308dc87",
+        "c5f0b62ae3",
+        "410d42ca1c"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-QM-006: a week with no deployments has no change failure rate",
+      "code": "it(\"REQ-QM-006: a week with no deployments has no change failure rate\", () => {\n  const m = calc(mkSnap([mkRepo(\"app\")]))[\"change-failure-rate\"];\n  expect(m?.value).toBeNull();\n  expect(m?.note).toBe(\"no deployments this week\");\n});",
+      "claimed": [
+        "6c0f589d23"
+      ],
+      "caught": [
+        "6c0f589d23",
+        "0ae66a1282"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-DORA-003: the rate is reported once exactly 7 days have passed",
+      "code": "it(\"REQ-DORA-003: the rate is reported once exactly 7 days have passed\", () => {\n  const s = mkSnap([mkRepo(\"app\", [mkPr(1, \"2026-12-15T10:00:00Z\")])], { collectedAt: \"2026-12-22T10:00:00Z\" });\n  expect(calc(s)[\"change-failure-rate\"]?.value).toBe(0);\n});",
+      "claimed": [
+        "d3ac0cdab5"
+      ],
+      "caught": [
+        "d3ac0cdab5"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-DORA-003: a later snapshot with uncollected pull requests does not stop the rate",
+      "code": "it(\"REQ-DORA-003: a later snapshot with uncollected pull requests does not stop the rate\", () => {\n  const first = mkSnap([mkRepo(\"app\", [mkPr(1, \"2026-12-15T10:00:00Z\")])]);\n  const later = mkSnap([{ ...mkRepo(\"app\"), pullRequests: { collected: false, reason: \"502\" } }], { week: \"2026-W52\" });\n  expect(calc(first, later)[\"change-failure-rate\"]?.value).toBe(0);\n});",
+      "claimed": [
+        "8ad3d6489b"
+      ],
+      "caught": [
+        "8ad3d6489b"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-DORA-003: a fix in another repo does not fail a deployment",
+      "code": "it(\"REQ-DORA-003: a fix in another repo does not fail a deployment\", () => {\n  const s = mkSnap([mkRepo(\"app\", [mkPr(1, \"2026-12-15T10:00:00Z\")]), mkRepo(\"e2e\", [mkPr(2, \"2026-12-15T11:00:00Z\", \"fix: y\")])]);\n  expect(calc(s)[\"change-failure-rate\"]?.value).toBe(0);\n});",
+      "claimed": [
+        "664fbd2bae"
+      ],
+      "caught": [
+        "664fbd2bae"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-DORA-003: the next deployment is the next by merge time, whatever order they are listed in",
+      "code": "it(\"REQ-DORA-003: the next deployment is the next by merge time, whatever order they are listed in\", () => {\n  const prs = [mkPr(1, \"2026-12-15T10:00:00Z\"), mkPr(3, \"2026-12-17T10:00:00Z\"), mkPr(2, \"2026-12-16T10:00:00Z\", \"fix: y\")];\n  expect(calc(mkSnap([mkRepo(\"app\", prs)]))[\"change-failure-rate\"]?.detail).toEqual({ failed: 1 });\n});",
+      "claimed": [
+        "b3c9002017"
+      ],
+      "caught": [
+        "b3c9002017",
+        "aabd213eac",
+        "f01e6bc2b5"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-DORA-003: a fix exactly 7 days later counts as a failure, one an hour after that does not",
+      "code": "it(\"REQ-DORA-003: a fix exactly 7 days later counts as a failure, one an hour after that does not\", () => {\n  const first = mkSnap([mkRepo(\"app\", [mkPr(1, \"2026-12-15T10:00:00Z\")]), mkRepo(\"e2e\", [mkPr(2, \"2026-12-15T10:00:00Z\")])]);\n  const later = mkSnap(\n    [mkRepo(\"app\", [mkPr(3, \"2026-12-22T10:00:00Z\", \"fix: a\")]), mkRepo(\"e2e\", [mkPr(4, \"2026-12-22T11:00:00Z\", \"fix: b\")])],\n    { week: \"2026-W52\" },\n  );\n  expect(calc(first, later)[\"change-failure-rate\"]?.detail).toEqual({ failed: 1 });\n});",
+      "claimed": [
+        "51771fed2f",
+        "6b464db971"
+      ],
+      "caught": [
+        "664fbd2bae",
+        "51771fed2f",
+        "6b464db971"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-RPT-003: a change failure rate over exactly five deployments is not a low sample",
+      "code": "it(\"REQ-RPT-003: a change failure rate over exactly five deployments is not a low sample\", () => {\n  const prs = [1, 2, 3, 4, 5].map((n) => mkPr(n, `2026-12-15T0${n}:00:00Z`));\n  expect(calc(mkSnap([mkRepo(\"app\", prs)]))[\"change-failure-rate\"]?.lowSample).toBe(false);\n});",
+      "claimed": [
+        "4c7044a8ad",
+        "6fec1da71c"
+      ],
+      "caught": [
+        "4c7044a8ad",
+        "6fec1da71c"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-DORA-004: a branch still red shows since when, even with no period ended",
+      "code": "it(\"REQ-DORA-004: a branch still red shows since when, even with no period ended\", () => {\n  expect(restore([mkRun(1, \"failure\", \"2026-12-15T09:00:00Z\")])).toEqual({\n    id: \"time-to-restore-hours\",\n    value: null,\n    n: 0,\n    lowSample: false,\n    note: \"no red period ended this week\",\n    detail: { \"red since (app)\": \"2026-12-15T09:00:00Z\" },\n  });\n});",
+      "claimed": [
+        "e3efbda095",
+        "375a3203ef",
+        "9991474d1d",
+        "8e19909db3",
+        "c936dbc126"
+      ],
+      "caught": [
+        "375a3203ef",
+        "e3efbda095",
+        "9991474d1d",
+        "8e19909db3",
+        "c936dbc126",
+        "65aa954791",
+        "f0fa7100a4"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-DORA-004: a branch that turns green only as the week ends was still red for that week",
+      "code": "it(\"REQ-DORA-004: a branch that turns green only as the week ends was still red for that week\", () => {\n  const m = restore([mkRun(1, \"failure\", \"2026-12-20T20:00:00Z\"), mkRun(2, \"success\", \"2026-12-20T23:00:00Z\", \"2026-12-21T00:00:00Z\")]);\n  expect(m?.detail).toEqual({ \"red since (app)\": \"2026-12-20T20:00:00Z\" });\n});",
+      "claimed": [
+        "056d9ff06f"
+      ],
+      "caught": [
+        "056d9ff06f",
+        "8e19909db3",
+        "c936dbc126",
+        "65aa954791"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-DORA-004: a red period that ended within the week is not shown as still red",
+      "code": "it(\"REQ-DORA-004: a red period that ended within the week is not shown as still red\", () => {\n  const m = restore([mkRun(1, \"failure\", \"2026-12-15T09:00:00Z\"), mkRun(2, \"success\", \"2026-12-15T11:00:00Z\")]);\n  expect(m?.value).toBe(2);\n  expect(m?.detail).toBeUndefined();\n});",
+      "claimed": [
+        "375a3203ef",
+        "8ce780d6fa",
+        "7a2fd47473",
+        "ddb61287d0",
+        "0401d50a04",
+        "ca618c4de7"
+      ],
+      "caught": [
+        "375a3203ef",
+        "8ce780d6fa",
+        "7a2fd47473",
+        "ddb61287d0",
+        "0401d50a04",
+        "ca618c4de7"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-DORA-004: a branch that turns red as the next week begins is not shown for this week",
+      "code": "it(\"REQ-DORA-004: a branch that turns red as the next week begins is not shown for this week\", () => {\n  const m = restore([mkRun(1, \"failure\", \"2026-12-21T00:00:00Z\")]);\n  expect(m?.value).toBeNull();\n  expect(m?.detail).toBeUndefined();\n});",
+      "claimed": [
+        "98648ba72f",
+        "b344465e38",
+        "7a2fd47473",
+        "ddb61287d0",
+        "6bf010129f",
+        "90b8976f11"
+      ],
+      "caught": [
+        "98648ba72f",
+        "b344465e38",
+        "7a2fd47473",
+        "ddb61287d0",
+        "6bf010129f",
+        "8e19909db3",
+        "90b8976f11"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-RPT-003: a restore time median over exactly three red periods is not a low sample",
+      "code": "it(\"REQ-RPT-003: a restore time median over exactly three red periods is not a low sample\", () => {\n  const m = restore([\n    mkRun(1, \"failure\", \"2026-12-15T01:00:00Z\"),\n    mkRun(2, \"success\", \"2026-12-15T02:00:00Z\"),\n    mkRun(3, \"failure\", \"2026-12-16T01:00:00Z\"),\n    mkRun(4, \"success\", \"2026-12-16T03:00:00Z\"),\n    mkRun(5, \"failure\", \"2026-12-17T01:00:00Z\"),\n    mkRun(6, \"success\", \"2026-12-17T04:00:00Z\"),\n  ]);\n  expect(m?.value).toBe(2);\n  expect(m?.lowSample).toBe(false);\n});",
+      "claimed": [
+        "8337838a52",
+        "9b6c9792c5"
+      ],
+      "caught": [
+        "8337838a52",
+        "9b6c9792c5"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-QM-005: no ROI is worked out when the app's pull requests were not collected",
+      "code": "it(\"REQ-QM-005: no ROI is worked out when the app's pull requests were not collected\", () => {\n  const app: RepoFacts = { ...mkRepo(\"app\"), pullRequests: { collected: false, reason: \"502\" } };\n  const s = mkSnap([app, mkRepo(\"e2e\", [mkPr(1, \"2026-12-15T10:00:00Z\")])], {\n    automation: { collected: true, commit: \"abc\", designed: [], automated: [\"A\"] },\n  });\n  const m = calc(s);\n  expect(m[\"hours-saved\"]?.value).toBeNull();\n  expect(m[\"hours-saved\"]?.note).toBe(\"pull requests not collected for app\");\n});",
+      "claimed": [
+        "a770aa1ea1",
+        "8f4e7275f7",
+        "3b842a50f5",
+        "7c6666c99c",
+        "8ca62b6c6e"
+      ],
+      "caught": [
+        "a770aa1ea1",
+        "8f4e7275f7",
+        "3b842a50f5",
+        "7c6666c99c",
+        "8ca62b6c6e",
+        "8d286e1677"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-QM-005: hours saved grow with each automated case and ROI is relative to hours spent",
+      "code": "it(\"REQ-QM-005: hours saved grow with each automated case and ROI is relative to hours spent\", () => {\n  const s = mkSnap(\n    [\n      mkRepo(\"app\", [mkPr(1, \"2026-12-15T01:00:00Z\"), mkPr(2, \"2026-12-15T02:00:00Z\")]),\n      mkRepo(\"e2e\", [mkPr(3, \"2026-12-15T03:00:00Z\"), mkPr(4, \"2026-12-15T04:00:00Z\")]),\n    ],\n    { automation: { collected: true, commit: \"abc\", designed: [], automated: [\"A\", \"B\", \"C\"] } },\n  );\n  const m = calc(s);\n  expect(m[\"hours-saved\"]?.value).toBeCloseTo(0.6);\n  expect(m[\"hours-saved\"]?.lowSample).toBe(false);\n  expect(m[\"test-roi\"]?.value).toBeCloseTo(-0.7);\n  expect(m[\"test-roi\"]?.lowSample).toBe(false);\n});",
+      "claimed": [
+        "bbc3708aa0",
+        "038d336158",
+        "c68b51a8f8",
+        "4d0cea83b1"
+      ],
+      "caught": [
+        "bbc3708aa0",
+        "038d336158",
+        "c68b51a8f8",
+        "4d0cea83b1"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 1,
+      "title": "REQ-DORA-003: 'fix:' in the middle of a title does not make it a fix",
+      "code": "it(\"REQ-DORA-003: 'fix:' in the middle of a title does not make it a fix\", () => {\n  expect(isFixTitle(\"chore: rename prefix: option\")).toBe(false);\n});",
+      "claimed": [
+        "ea3c11462c"
+      ],
+      "caught": [
+        "ea3c11462c"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 2,
+      "title": "REQ-DORA-004: a timed out run or a startup failure turns the branch red",
+      "code": "it(\"REQ-DORA-004: a timed out run or a startup failure turns the branch red\", () => {\n  const at = \"2026-12-15T09:00:00Z\";\n  expect(redPeriods([gapRun(1, \"timed_out\", at)])).toEqual([{ start: at, end: null }]);\n  expect(redPeriods([gapRun(2, \"startup_failure\", at)])).toEqual([{ start: at, end: null }]);\n});",
+      "claimed": [
+        "87f20b72eb",
+        "ba429f71c6"
+      ],
+      "caught": [
+        "87f20b72eb",
+        "ba429f71c6"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 2,
+      "title": "REQ-DORA-004: a snapshot without CI runs does not disturb red periods from the other snapshots",
+      "code": "it(\"REQ-DORA-004: a snapshot without CI runs does not disturb red periods from the other snapshots\", () => {\n  const current = gapSnap(\"2026-W51\", [gapRepo(\"app\", { ciRuns: { collected: true, workflow: \"ci.yml\", items: [gapRun(2, \"success\", \"2026-12-15T12:00:00Z\")] } })]);\n  const gap = gapSnap(\"2026-W49\", [gapRepo(\"app\", { ciRuns: { collected: false, reason: \"502\" } })]);\n  const earlier = gapSnap(\"2026-W50\", [gapRepo(\"app\", { ciRuns: { collected: true, workflow: \"ci.yml\", items: [gapRun(1, \"failure\", \"2026-12-10T12:00:00Z\")] } })]);\n  expect(gapCalc(current, gap, earlier)[\"time-to-restore-hours\"]?.value).toBe(120);\n});",
+      "claimed": [
+        "b68a70c873"
+      ],
+      "caught": [
+        "b68a70c873"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 2,
+      "title": "REQ-DORA-006: every repo with uncollected facts is named in the notes, separated by commas",
+      "code": "it(\"REQ-DORA-006: every repo with uncollected facts is named in the notes, separated by commas\", () => {\n  const lost: Partial<RepoFacts> = { pullRequests: { collected: false, reason: \"502\" }, ciRuns: { collected: false, reason: \"502\" } };\n  const m = gapCalc(gapSnap(\"2026-W51\", [gapRepo(\"app\", lost), gapRepo(\"e2e\", lost)]));\n  expect(m.deployments?.note).toBe(\"pull requests not collected for app, e2e\");\n  expect(m[\"time-to-restore-hours\"]?.note).toBe(\"CI runs not collected for app, e2e\");\n  expect(m[\"hours-saved\"]?.note).toBe(\"pull requests not collected for app, e2e\");\n});",
+      "claimed": [
+        "e7407801c4",
+        "1f98321b4a",
+        "c7ba45cee9"
+      ],
+      "caught": [
+        "e7407801c4",
+        "1f98321b4a",
+        "c7ba45cee9"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 2,
+      "title": "REQ-QM-002: every repo that does not track escaped defects is named in the note",
+      "code": "it(\"REQ-QM-002: every repo that does not track escaped defects is named in the note\", () => {\n  const s = gapSnap(\"2026-W51\", [gapRepo(\"app\", { escapedDefects: { tracked: true, issues: [] } }), gapRepo(\"e2e\"), gapRepo(\"docs\")]);\n  expect(gapCalc(s)[\"escaped-defects\"]?.note).toBe(\"not tracked in e2e, docs\");\n});",
+      "claimed": [
+        "47a064d653"
+      ],
+      "caught": [
+        "47a064d653"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 2,
+      "title": "REQ-QM-005: says the automation repo was not collected when the snapshot lacks it",
+      "code": "it(\"REQ-QM-005: says the automation repo was not collected when the snapshot lacks it\", () => {\n  const s: Snapshot = { ...gapSnap(\"2026-W51\", [gapRepo(\"app\")]), automation: { collected: true, commit: \"abc\", designed: [], automated: [\"A\"] } };\n  const m = gapCalc(s);\n  expect(m[\"hours-saved\"]?.note).toBe(\"automation repo not collected\");\n  expect(m[\"test-roi\"]?.note).toBe(\"automation repo not collected\");\n});",
+      "claimed": [
+        "5263e1b224"
+      ],
+      "caught": [
+        "5263e1b224"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/metrics.ts",
+      "round": 2,
+      "title": "a catalogued metric that is not computed is reported by name",
+      "code": "it(\"a catalogued metric that is not computed is reported by name\", () => {\n  const catalogue = METRICS as unknown as { id: string }[];\n  catalogue.push({ id: \"made-up-metric\" });\n  try {\n    expect(() => gapCalc(gapSnap(\"2026-W51\", [gapRepo(\"app\")]))).toThrow(\"metric made-up-metric was not computed\");\n  } finally {\n    catalogue.pop();\n  }\n});",
+      "claimed": [
+        "bf8982b240"
+      ],
+      "caught": [
+        "a16a71d932",
+        "bf8982b240"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/okr-score.ts",
+      "round": 1,
+      "title": "REQ-OKR-005: a move exactly 0.25 behind the share of the quarter passed is still at risk",
+      "code": "it(\"REQ-OKR-005: a move exactly 0.25 behind the share of the quarter passed is still at risk\", () => {\n  expect(statusOf(\"move\", 0.25, 0.5)).toBe(\"at risk\");\n});",
+      "claimed": [
+        "534f9e275b"
+      ],
+      "caught": [
+        "534f9e275b"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/okr-score.ts",
+      "round": 1,
+      "title": "rejects OKRs whose quarter is not a quarter, naming the bad value",
+      "code": "it(\"rejects OKRs whose quarter is not a quarter, naming the bad value\", () => {\n  expect(() => scoreOkrs({ okrs: gapOkrs(\"2027-Q5\"), metricsByWeek: {}, week: \"2027-W04\", now: new Date(\"2027-02-15T00:00:00Z\") })).toThrow('\"2027-Q5\" is not a quarter');\n});",
+      "claimed": [
+        "029b76fbb2",
+        "972bd6626d"
+      ],
+      "caught": [
+        "972bd6626d"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/okr-score.ts",
+      "round": 1,
+      "title": "REQ-OKR-003: a week starting on the first day of the quarter counts towards a hold",
+      "code": "it(\"REQ-OKR-003: a week starting on the first day of the quarter counts towards a hold\", () => {\n  const report = scoreOkrs({\n    okrs: gapOkrs(\"2024-Q1\"),\n    metricsByWeek: {\n      \"2024-W01\": { \"flaky-rate\": reading(\"flaky-rate\", 0.01) },\n      \"2024-W02\": { \"flaky-rate\": reading(\"flaky-rate\", 0.5) },\n    },\n    week: \"2024-W02\",\n    now: new Date(\"2024-02-15T00:00:00Z\"),\n  });\n  expect(report.objectives[0]?.keyResults[0]?.held).toEqual({ weeks: 1, of: 2 });\n});",
+      "claimed": [
+        "3a1a2ed741"
+      ],
+      "caught": [
+        "3a1a2ed741",
+        "840fe6d927",
+        "cf39138892"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/okr-score.ts",
+      "round": 1,
+      "title": "REQ-OKR-003: a week starting on the first day of the next quarter does not count towards a hold",
+      "code": "it(\"REQ-OKR-003: a week starting on the first day of the next quarter does not count towards a hold\", () => {\n  const report = scoreOkrs({\n    okrs: gapOkrs(\"2024-Q1\"),\n    metricsByWeek: {\n      \"2024-W13\": { \"flaky-rate\": reading(\"flaky-rate\", 0.01) },\n      \"2024-W14\": { \"flaky-rate\": reading(\"flaky-rate\", 0.5) },\n    },\n    week: \"2024-W14\",\n    now: new Date(\"2024-04-02T00:00:00Z\"),\n  });\n  expect(report.objectives[0]?.keyResults[0]?.held).toEqual({ weeks: 1, of: 1 });\n});",
+      "claimed": [
+        "61c56f686c",
+        "d81063bc08"
+      ],
+      "caught": [
+        "61c56f686c",
+        "d81063bc08",
+        "840fe6d927",
+        "cf39138892"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/okr-score.ts",
+      "round": 1,
+      "title": "REQ-OKR-004: a move with no value has no score and keeps the metric's reason",
+      "code": "it(\"REQ-OKR-004: a move with no value has no score and keeps the metric's reason\", () => {\n  const report = scoreOkrs({\n    okrs: gapOkrs(\"2027-Q1\"),\n    metricsByWeek: { \"2027-W04\": { \"automation-coverage\": reading(\"automation-coverage\", null, \"no test inventory\") } },\n    week: \"2027-W04\",\n    now: new Date(\"2027-02-15T00:00:00Z\"),\n  });\n  expect(report.objectives[0]?.keyResults[1]).toMatchObject({ score: null, status: \"no data\", note: \"no test inventory\" });\n});",
+      "claimed": [
+        "6b400fd75e",
+        "0ef78eba0e",
+        "4961c87bea",
+        "6bb4f6a9b8",
+        "1d08219518"
+      ],
+      "caught": [
+        "6b400fd75e",
+        "0ef78eba0e",
+        "4961c87bea",
+        "6bb4f6a9b8",
+        "840fe6d927",
+        "1d08219518",
+        "5bf7faaf23",
+        "c41221ed7f"
+      ],
+      "verdict": "adds nothing new",
+      "detail": "other kept tests already catch the same changes"
+    },
+    {
+      "file": "src/lib/okr-score.ts",
+      "round": 1,
+      "title": "REQ-OKR-004: metrics missing from the week's snapshot are explained on each key result",
+      "code": "it(\"REQ-OKR-004: metrics missing from the week's snapshot are explained on each key result\", () => {\n  const report = scoreOkrs({\n    okrs: gapOkrs(\"2027-Q1\"),\n    metricsByWeek: { \"2027-W04\": {} },\n    week: \"2027-W04\",\n    now: new Date(\"2027-02-15T00:00:00Z\"),\n  });\n  const [hold, move] = report.objectives[0]?.keyResults ?? [];\n  expect(hold).toMatchObject({ current: null, score: null, note: \"no week in the quarter has a value yet\" });\n  expect(move).toMatchObject({ current: null, score: null, note: \"no value this week\" });\n});",
+      "claimed": [
+        "840fe6d927",
+        "cf39138892",
+        "5bf7faaf23",
+        "c41221ed7f",
+        "8e56e89069",
+        "1f77e60dd9",
+        "1d08219518",
+        "6b400fd75e"
+      ],
+      "caught": [
+        "6b400fd75e",
+        "0ef78eba0e",
+        "4961c87bea",
+        "6bb4f6a9b8",
+        "840fe6d927",
+        "cf39138892",
+        "1d08219518",
+        "5bf7faaf23",
+        "c41221ed7f",
+        "8e56e89069",
+        "1f77e60dd9"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/okr-score.ts",
+      "round": 1,
+      "title": "REQ-OKR-004: a week with no snapshot gives an objective no score",
+      "code": "it(\"REQ-OKR-004: a week with no snapshot gives an objective no score\", () => {\n  const report = scoreOkrs({\n    okrs: gapOkrs(\"2027-Q1\"),\n    metricsByWeek: {},\n    week: \"2027-W04\",\n    now: new Date(\"2027-02-15T00:00:00Z\"),\n  });\n  expect(report.objectives[0]?.score).toBeNull();\n});",
+      "claimed": [
+        "339cdfc644",
+        "7d70dfd0f3"
+      ],
+      "caught": [
+        "6b400fd75e",
+        "7d70dfd0f3",
+        "339cdfc644",
+        "840fe6d927",
+        "cf39138892",
+        "c41221ed7f"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/okr-score.ts",
+      "round": 1,
+      "title": "REQ-OKR-004: an objective with two scored key results takes their mean",
+      "code": "it(\"REQ-OKR-004: an objective with two scored key results takes their mean\", () => {\n  const report = scoreOkrs({\n    okrs: gapOkrs(\"2027-Q1\"),\n    metricsByWeek: { \"2027-W04\": { \"flaky-rate\": reading(\"flaky-rate\", 0.01), \"automation-coverage\": reading(\"automation-coverage\", 0.3) } },\n    week: \"2027-W04\",\n    now: new Date(\"2027-02-15T00:00:00Z\"),\n  });\n  expect(report.objectives[0]?.score).toBe(0.5);\n});",
+      "claimed": [
+        "e14b96b9b2"
+      ],
+      "caught": [
+        "e14b96b9b2"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/okr-score.ts",
+      "round": 1,
+      "title": "key results that have values carry no explanatory note",
+      "code": "it(\"key results that have values carry no explanatory note\", () => {\n  const report = scoreOkrs({\n    okrs: gapOkrs(\"2027-Q1\"),\n    metricsByWeek: { \"2027-W04\": { \"flaky-rate\": reading(\"flaky-rate\", 0.01), \"automation-coverage\": reading(\"automation-coverage\", 0.45) } },\n    week: \"2027-W04\",\n    now: new Date(\"2027-02-15T00:00:00Z\"),\n  });\n  const [hold, move] = report.objectives[0]?.keyResults ?? [];\n  expect(hold?.note).toBeUndefined();\n  expect(move?.note).toBeUndefined();\n});",
+      "claimed": [
+        "bb9a8e61e4",
+        "0ef78eba0e",
+        "e9090bf252"
+      ],
+      "caught": [
+        "0ef78eba0e",
+        "e9090bf252",
+        "bb9a8e61e4"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/plan.ts",
+      "round": 1,
+      "title": "REQ-SNAP-004: does not collect a requested week before the first week or after the current one",
+      "code": "it(\"REQ-SNAP-004: does not collect a requested week before the first week or after the current one\", () => {\n  expect(planWeeks({ ...planBase, week: \"2026-W50\", existing: {} }).weeks).toEqual([]);\n  expect(planWeeks({ ...planBase, week: \"2027-W02\", existing: {} }).weeks).toEqual([]);\n});",
+      "claimed": [
+        "42a27d0629",
+        "8b064ad89f"
+      ],
+      "caught": [
+        "42a27d0629",
+        "8b064ad89f"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/plan.ts",
+      "round": 1,
+      "title": "REQ-SNAP-005: --force alone rewrites only the current week, not earlier ones",
+      "code": "it(\"REQ-SNAP-005: --force alone rewrites only the current week, not earlier ones\", () => {\n  const existing = { \"2026-W52\": { partial: false } };\n  expect(planWeeks({ ...planBase, force: true, existing }).weeks).toEqual([\"2027-W01\"]);\n});",
+      "claimed": [
+        "3ac73768db"
+      ],
+      "caught": [
+        "3ac73768db"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/plan.ts",
+      "round": 1,
+      "title": "REQ-SNAP-005: --backfill passes over final snapshots without reporting them as skipped",
+      "code": "it(\"REQ-SNAP-005: --backfill passes over final snapshots without reporting them as skipped\", () => {\n  const existing = { \"2026-W52\": { partial: false } };\n  expect(planWeeks({ ...planBase, backfill: true, existing }).skipped).toEqual([]);\n});",
+      "claimed": [
+        "62346c472c"
+      ],
+      "caught": [
+        "62346c472c"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/plan.ts",
+      "round": 1,
+      "title": "REQ-SNAP-004: collects a requested finished week that has no snapshot, without --backfill",
+      "code": "it(\"REQ-SNAP-004: collects a requested finished week that has no snapshot, without --backfill\", () => {\n  expect(planWeeks({ ...planBase, week: \"2026-W52\", existing: {} }).weeks).toEqual([\"2026-W52\"]);\n});",
+      "claimed": [
+        "8b3b41872e"
+      ],
+      "caught": [
+        "8b3b41872e"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/week.ts",
+      "round": 1,
+      "title": "refuses to measure elapsed time for a quarter that does not exist, and says why",
+      "code": "it(\"refuses to measure elapsed time for a quarter that does not exist, and says why\", () => {\n  expect(() => quarterElapsed(\"2027-Q5\", new Date(\"2027-02-15T00:00:00Z\"))).toThrow('\"2027-Q5\" is not a quarter (YYYY-Qn)');\n});",
+      "claimed": [
+        "7668a7e195",
+        "76c46fd35b"
+      ],
+      "caught": [
+        "7668a7e195",
+        "76c46fd35b"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/week.ts",
+      "round": 1,
+      "title": "rejects week text with extra characters after it",
+      "code": "it(\"rejects week text with extra characters after it\", () => {\n  expect(parseWeek(\"2026-W511\")).toBeNull();\n});",
+      "claimed": [
+        "35d1fb101c"
+      ],
+      "caught": [
+        "35d1fb101c"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/week.ts",
+      "round": 1,
+      "title": "rejects week text with extra characters before it",
+      "code": "it(\"rejects week text with extra characters before it\", () => {\n  expect(parseWeek(\"12026-W51\")).toBeNull();\n});",
+      "claimed": [
+        "45fd76b8b2"
+      ],
+      "caught": [
+        "45fd76b8b2"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/week.ts",
+      "round": 1,
+      "title": "rejects quarter text with extra characters before it",
+      "code": "it(\"rejects quarter text with extra characters before it\", () => {\n  expect(parseQuarter(\"12027-Q1\")).toBeNull();\n});",
+      "claimed": [
+        "4697240146"
+      ],
+      "caught": [
+        "4697240146"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    },
+    {
+      "file": "src/lib/week.ts",
+      "round": 1,
+      "title": "rejects quarter text with extra characters after it",
+      "code": "it(\"rejects quarter text with extra characters after it\", () => {\n  expect(parseQuarter(\"2027-Q12\")).toBeNull();\n});",
+      "claimed": [
+        "7967d928ef"
+      ],
+      "caught": [
+        "7967d928ef"
+      ],
+      "verdict": "kept",
+      "detail": ""
+    }
+  ],
+  "cannotCatch": [
+    {
+      "id": "a16a71d932",
+      "file": "src/lib/metrics.ts",
+      "reason": "Every branch of computeMetrics produces every metric in the fixed catalogue, so the guard never throws through the exported functions. Removing it changes nothing observable.",
+      "disproved": true
+    },
+    {
+      "id": "741818e3e6",
+      "file": "src/lib/metrics.ts",
+      "reason": "When period.end is null, Date.parse gives NaN, so inRange is false and nothing is added to the durations. The result is the same with or without the null check.",
+      "disproved": false
+    },
+    {
+      "id": "5f65f35808",
+      "file": "src/lib/metrics.ts",
+      "reason": "That empty list is used only when a repo's pull requests were not collected. In that case the deployments list is never read, because the DORA values and test ROI all return \"not collected\" first.",
+      "disproved": false
+    },
+    {
+      "id": "3609066168",
+      "file": "src/lib/metrics.ts",
+      "reason": "The repos are already filtered to those that track escaped defects, so the fallback empty list can never be used.",
+      "disproved": false
+    },
+    {
+      "id": "3934e5caa6",
+      "file": "src/lib/okr-score.ts",
+      "reason": "Every week looked up here comes from Object.keys(metricsByWeek), so its snapshot always exists for any input that matches the declared type. The optional chaining never has an effect.",
+      "disproved": false
+    },
+    {
+      "id": "49bb3e1354",
+      "file": "src/lib/okr-score.ts",
+      "reason": "statusOf only checks whether the kind is \"hold\". Passing an empty string instead of \"move\" takes the same path and returns the same status.",
+      "disproved": false
+    },
+    {
+      "id": "029b76fbb2",
+      "file": "src/lib/okr-score.ts",
+      "reason": "The existing invalid-quarter test uses no weekly metrics and still passes with this change, so the next line, quarterElapsed, must already reject the same string with the same message. I infer it does so for every string parseQuarter rejects, leaving no visible difference; week.ts was not provided to confirm this.",
+      "disproved": false
+    }
+  ]
+}
