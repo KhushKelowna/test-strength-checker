@@ -45,6 +45,7 @@ describe("checkTest", () => {
     ["imports something", `expect(import("node:fs")).toBeTruthy();`],
     ["imports something", `expect(import.meta.url).toBe("");`],
     ["constructor", `expect([]["constructor"]).toBe(1);`],
+    ["casts its way", `(LIST as unknown as string[]).push("x"); expect(LIST).toHaveLength(1);`],
     ["any type", `const a: any = 1; expect(a).toBe(1);`],
   ])("REQ-RULE-003: refuses %s", (why, body) => {
     expect(checkTest(test(body))).toContain(why);

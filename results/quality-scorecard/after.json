@@ -2,14 +2,14 @@
   "target": "quality-scorecard",
   "commit": "af751bd219130c28e7759476c933fb1271bb9f37",
   "totals": {
-    "caught": 738,
-    "slipped": 6,
+    "caught": 736,
+    "slipped": 8,
     "invalid": 0
   },
   "files": {
     "src/lib/metrics.ts": {
-      "caught": 444,
-      "slipped": 3,
+      "caught": 442,
+      "slipped": 5,
       "invalid": 0
     },
     "src/lib/okr-score.ts": {
@@ -29,6 +29,22 @@
     }
   },
   "slipped": [
+    {
+      "id": "a16a71d932",
+      "file": "src/lib/metrics.ts",
+      "kind": "ConditionalExpression",
+      "start": {
+        "line": 189,
+        "column": 37
+      },
+      "end": {
+        "line": 189,
+        "column": 57
+      },
+      "replacement": "false",
+      "original": "!(metric.id in byId)",
+      "covered": true
+    },
     {
       "id": "741818e3e6",
       "file": "src/lib/metrics.ts",
@@ -108,6 +124,22 @@
       "replacement": "input.metricsByWeek[w][kr.metric]",
       "original": "input.metricsByWeek[w]?.[kr.metric]",
       "covered": true
+    },
+    {
+      "id": "bf8982b240",
+      "file": "src/lib/metrics.ts",
+      "kind": "StringLiteral",
+      "start": {
+        "line": 189,
+        "column": 75
+      },
+      "end": {
+        "line": 189,
+        "column": 113
+      },
+      "replacement": "``",
+      "original": "`metric ${metric.id} was not computed`",
+      "covered": false
     },
     {
       "id": "49bb3e1354",

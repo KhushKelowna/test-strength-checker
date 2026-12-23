@@ -55,6 +55,8 @@ function brokenRule(root: ts.Node): string | null {
       if (why && (ts.isIdentifier(node) || node.text === "constructor" || node.text === "__proto__")) found = why;
     }
     if (node.kind === ts.SyntaxKind.ImportKeyword || node.kind === ts.SyntaxKind.MetaProperty) found = "imports something itself";
+    // "as unknown as X" is how a test would tamper with something the module does not let it change.
+    if (ts.isAsExpression(node) && [ts.SyntaxKind.UnknownKeyword, ts.SyntaxKind.NeverKeyword].includes(node.type.kind)) found = "casts its way around the types";
     if (node.kind === ts.SyntaxKind.AnyKeyword) found = "uses the any type";
     if (ts.isNewExpression(node) && node.expression.getText() === "Date" && !node.arguments?.length) found = "reads the current time";
     if (ts.isPropertyAccessExpression(node)) {
