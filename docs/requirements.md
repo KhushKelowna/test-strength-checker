@@ -31,7 +31,56 @@ a real bug of that shape would too.
   decisions, comparisons and arithmetic first, then removed code, then text.
 - **REQ-RANK-002** Within a rank, order is by file and position, so the list is stable.
 
+## Asking Claude (`REQ-ASK`, `REQ-LLM`)
+
+- **REQ-ASK-001** Claude is asked about one source file at a time, with the source, its current tests
+  and up to 60 changes that slipped by, most harmful first.
+- **REQ-ASK-002** Claude gets at most two rounds per file. The second covers changes still slipping by,
+  and says what was wrong with each test that did not count.
+- **REQ-ASK-003** The answer is one JSON object. An unreadable answer counts as a round with no tests.
+- **REQ-ASK-004** Claude may say a change cannot be caught, with a reason. That never changes the
+  score. The report lists it as a claim for a person to check, and marks it wrong if any test caught the change.
+- **REQ-LLM-001** Model calls use the Claude Code CLI on the owner's plan (`CLAUDE_CODE_OAUTH_TOKEN`),
+  with no tools and an empty folder. An API key in the environment stops the run.
+- **REQ-LLM-002** Every answer is recorded in `cache/llm/`. Runs replay recorded answers unless `CHECKER_MODE=live`.
+
+## Rules for a written test (`REQ-RULE`)
+
+- **REQ-RULE-001** It is exactly one `it("title", () => { ... })` call.
+- **REQ-RULE-002** It checks something (`expect`).
+- **REQ-RULE-003** It uses no mocks, snapshots, timers, network, files, process, random values, current
+  time, `any`, casts through `unknown` or `never`, or skipped tests.
+- **REQ-RULE-004** Shared helpers are only constants, functions and types.
+- **REQ-RULE-005** Imports come only from the target's own `src/`.
+- **REQ-RULE-006** Target code and written tests run without any token or secret in their environment.
+
+## Proving a test (`REQ-PROVE`)
+
+- **REQ-PROVE-001** New tests go in `<file>.strength.test.ts`, next to the source file.
+- **REQ-PROVE-002** A test with a type error does not count.
+- **REQ-PROVE-003** A test must pass on the real code three times in a row.
+- **REQ-PROVE-004** A test counts for a change only if that test fails when the change is made. A
+  broken copy that does not load, or times out, proves nothing.
+- **REQ-PROVE-005** Only the smallest useful set is kept: a test that catches nothing new is dropped.
+- **REQ-PROVE-006** Helpers and imports that no kept test uses are dropped.
+- **REQ-PROVE-007** `proof.json` records every test Claude wrote, kept or not, and why.
+- **REQ-PROVE-008** `npm run strengthen -- <target> --check` replays the answers, proves every test
+  again and fails on any difference.
+
+## After (`REQ-AFTER`)
+
+- **REQ-AFTER-001** `npm run measure -- <target> --after` runs StrykerJS again with the kept tests
+  added and records `after.json`.
+- **REQ-AFTER-002** StrykerJS must agree with the proof: every proven change is caught, nothing
+  caught before slips by, the number of changes made is the same, and no more of them stop the code
+  from running.
+- **REQ-AFTER-003** The score after covers the changes counted before. A new test file can make a
+  change countable that used to stop a test file from loading; that never raises the score.
+
 ## CI (`REQ-CI`)
 
-- **REQ-CI-001** Every pull request runs lint, type check, unit tests, validation and a fresh measurement of each target.
+- **REQ-CI-001** Every pull request runs lint, type check, unit tests, validation and, for each target, a fresh
+  measurement before and after and a replay of the proof.
 - **REQ-CI-002** Nothing in pull request CI calls a model.
+- **REQ-CI-003** The "strengthen-live" label asks Claude for what is not recorded yet and commits the
+  result to the pull request branch. The job that runs written tests cannot write to the repo.

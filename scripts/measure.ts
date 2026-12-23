@@ -1,14 +1,17 @@
 /**
- * npm run measure -- <target> [--check]
+ * npm run measure -- <target> [--after] [--check]
  * Makes every breaking change in the target and records which ones its tests catch (REQ-MEAS).
+ * --after adds the tests Claude wrote and proved first (REQ-AFTER).
  */
-import { readFile, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { existsSync } from "node:fs";
+import { cp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { join, relative } from "node:path";
 import { differences, formatScore, readReport, score, type Measurement } from "../src/lib/mutants.ts";
+import { checkAfter, ProofSchema, sameChanges } from "../src/lib/record.ts";
 import { findTarget, mutatePatterns, type Target } from "../src/lib/targets.ts";
 import { checkedOut, loadTargets, main, must, readMeasurement, resultsDir, writeJson } from "./io.ts";
 
-export async function measure(target: Target): Promise<Measurement> {
+async function measure(target: Target): Promise<Measurement> {
   const dir = await checkedOut(target);
   const config = join(dir, "stryker.checker.json");
   const report = join(dir, "reports", "checker-mutation.json");
@@ -36,13 +39,36 @@ export async function measure(target: Target): Promise<Measurement> {
   }
 }
 
+/** Adds the kept tests to the target's checkout while `work` runs, then takes them out again (REQ-AFTER-001). */
+async function withNewTests<T>(target: Target, work: () => Promise<T>): Promise<T> {
+  const tests = join(resultsDir(target.name), "tests");
+  const dir = await checkedOut(target);
+  const added = existsSync(tests)
+    ? (await readdir(tests, { recursive: true, withFileTypes: true })).filter((e) => e.isFile()).map((e) => relative(tests, join(e.parentPath, e.name)))
+    : [];
+  try {
+    for (const path of added) await cp(join(tests, path), join(dir, path));
+    return await work();
+  } finally {
+    for (const path of added) await rm(join(dir, path), { force: true });
+  }
+}
+
 main(async () => {
   const target = findTarget(await loadTargets(), process.argv[2]);
-  const path = join(resultsDir(target.name), "before.json");
-  const fresh = await measure(target);
-  const { caught, slipped } = fresh.totals;
-  console.log(`${target.name}: ${formatScore(score(fresh.totals))} caught (${caught} of ${caught + slipped}, ${slipped} slipped by)`);
+  const after = process.argv.includes("--after");
+  const results = resultsDir(target.name);
+  const path = join(results, after ? "after.json" : "before.json");
+  const fresh = after ? await withNewTests(target, () => measure(target)) : await measure(target);
+  const totals = after ? sameChanges((await readMeasurement(join(results, "before.json"))).totals, fresh.totals) : fresh.totals;
+  const { caught, slipped } = totals;
+  console.log(`${target.name}${after ? " with the new tests" : ""}: ${formatScore(score(totals))} caught (${caught} of ${caught + slipped}, ${slipped} slipped by)`);
 
+  if (after) {
+    const proof = ProofSchema.parse(JSON.parse(await readFile(join(results, "proof.json"), "utf8")));
+    const problems = checkAfter(await readMeasurement(join(results, "before.json")), proof, fresh);
+    if (problems.length > 0) throw new Error(`StrykerJS and the proof disagree:\n${problems.join("\n")}`);
+  }
   if (!process.argv.includes("--check")) return writeJson(path, fresh);
   const problems = differences(await readMeasurement(path), fresh);
   if (problems.length > 0) throw new Error(`The recorded numbers were not reproduced:\n${problems.join("\n")}`);

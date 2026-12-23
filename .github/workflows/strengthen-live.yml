@@ -1,0 +1,87 @@
+name: Write missing tests (live)
+
+# Asks Claude for the missing tests on the owner's plan (CLAUDE_CODE_OAUTH_TOKEN), never an API key
+# (REQ-LLM-001). Label a pull request "strengthen-live". Recorded answers are reused, so only new
+# questions cost anything: at most two calls per source file.
+on:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: strengthen-live
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs tests a model wrote, so it can only read the repo (REQ-CI-003).
+  strengthen:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.label.name == 'strengthen-live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.353
+      - name: Set up the targets
+        run: for t in flaky-test-radar quality-scorecard qa-radar-mcp; do npm run target:setup -- "$t"; done
+      - name: Ask Claude and prove each test
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CHECKER_MODE: live
+        run: |
+          status=0
+          for t in flaky-test-radar quality-scorecard qa-radar-mcp; do npm run strengthen -- "$t" || status=1; done
+          exit $status
+      - name: Measure with the new tests
+        if: always()
+        run: |
+          status=0
+          for t in flaky-test-radar quality-scorecard qa-radar-mcp; do
+            if [ -f "results/$t/proof.json" ]; then npm run measure -- "$t" --after || status=1; fi
+          done
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strengthened
+          path: |
+            results/
+            cache/llm/
+
+  commit:
+    needs: strengthen
+    if: always() && needs.strengthen.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: strengthened
+          path: ${{ runner.temp }}/strengthened
+      - name: Commit the results to the PR branch
+        run: |
+          rm -rf results cache/llm
+          mkdir -p cache
+          cp -r "$RUNNER_TEMP/strengthened/results" results
+          if [ -d "$RUNNER_TEMP/strengthened/cache/llm" ]; then cp -r "$RUNNER_TEMP/strengthened/cache/llm" cache/llm; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A results cache/llm
+          if git diff --cached --quiet; then echo "Nothing new to record."; exit 0; fi
+          git commit -m "chore: record Claude's tests and their proof" -m "Recorded by the Write missing tests (live) workflow (run ${{ github.run_id }})."
+          git push origin "HEAD:${{ github.head_ref }}"

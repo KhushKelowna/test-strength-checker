@@ -1,0 +1,6 @@
+{
+  "key": "ac3eb0082d6ba7c6be78e824dfef314187a1fe3beb9303f6c2ab653e8b825425",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-23T08:12:02.462Z",
+  "text": "{\"imports\":[{\"from\":\"./config\",\"names\":[\"parseConfig\"]}],\"setup\":\"\",\"tests\":[{\"title\":\"REQ-DUP-005: a bug file on its own turns off the demo bugs\",\"code\":\"it(\\\"REQ-DUP-005: a bug file on its own turns off the demo bugs\\\", () => {\\n  expect(parseConfig({ BUG_FILE: \\\"bugs.json\\\" }).useDemoBugs).toBe(false);\\n});\",\"catches\":[\"5cef70502f\"]},{\"title\":\"REQ-API-001: accepts an https radar URL\",\"code\":\"it(\\\"REQ-API-001: accepts an https radar URL\\\", () => {\\n  expect(parseConfig({ RADAR_URL: \\\"https://radar.example.com\\\" }).radarUrl).toBe(\\\"https://radar.example.com\\\");\\n});\",\"catches\":[\"c52a153f45\",\"059aebdf17\"]},{\"title\":\"REQ-API-001: drops every trailing slash from the radar URL\",\"code\":\"it(\\\"REQ-API-001: drops every trailing slash from the radar URL\\\", () => {\\n  expect(parseConfig({ RADAR_URL: \\\"http://localhost:3000///\\\" }).radarUrl).toBe(\\\"http://localhost:3000\\\");\\n});\",\"catches\":[\"835f68a8f7\"]}],\"cannotCatch\":[]}"
+}

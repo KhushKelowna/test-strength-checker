@@ -7,16 +7,18 @@ then writes the missing tests, and each one counts only if it is proven to catch
 ## Source of truth
 
 - `docs/requirements.md` holds this repo's requirements (`REQ-TGT`, `REQ-MEAS`, `REQ-RANK`,
-  `REQ-CI`). Update it first when behaviour changes, and reference the IDs in test names, e.g.
+  `REQ-ASK`, `REQ-LLM`, `REQ-RULE`, `REQ-PROVE`, `REQ-AFTER`, `REQ-CI`). Update it first when behaviour changes, and reference the IDs in test names, e.g.
   `it("REQ-MEAS-007: rounds down")`.
 - `targets.yaml` lists the measured repos, their pinned commits and what is left out and why.
-- `results/` holds recorded measurements. Never edit them by hand: run `npm run measure`.
+- `results/` holds recorded measurements, proofs and the tests Claude wrote, and `cache/llm/` its
+  answers. Never edit them by hand: run `npm run measure` or `npm run strengthen`.
 - The targets' own rules live in their repos. Never re-define them here.
 
 ## Honesty rules
 
 - Never leave out a file, a kind of change or a surviving change to raise a score. Every exclusion
   needs a reason in `targets.yaml`, and the report shows it.
+- Never loosen what counts as proof (REQ-PROVE) or edit a written test to make it count.
 - A slipped change stays in the score even when it seems impossible to catch.
 - The checker works in `.cache/targets/` and never pushes to a target repo.
 
@@ -38,6 +40,9 @@ then writes the missing tests, and each one counts only if it is proven to catch
 
 - `npm run lint` / `npm run typecheck` / `npm test` / `npm run validate`
 - `npm run target:setup -- <target>`, then `npm run measure -- <target> [--check]` (1 to 4 minutes)
+- `npm run strengthen -- <target> --check` replays Claude's answers and proves every test again.
+  Then `npm run measure -- <target> --after --check`. A changed prompt, source or pin misses the
+  cache: label the PR `strengthen-live`. Cloud sessions can't run `claude -p` themselves.
 - Run the first four before every commit. CI runs them and measures every target again. Never merge
   with CI red or running.
 
@@ -50,5 +55,5 @@ then writes the missing tests, and each one counts only if it is proven to catch
 ## Where Claude should ask instead of guessing
 
 - New dependencies beyond the stack above.
-- Changing how the score is computed, or leaving more code out of a target.
+- Changing how the score is computed or what counts as proof, or leaving more code out of a target.
 - Anything that would put real company code or data in this repo. Everything here is public.
