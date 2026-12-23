@@ -7,7 +7,7 @@ then writes the missing tests, and each one counts only if it is proven to catch
 ## Source of truth
 
 - `docs/requirements.md` holds this repo's requirements (`REQ-TGT`, `REQ-MEAS`, `REQ-RANK`,
-  `REQ-ASK`, `REQ-LLM`, `REQ-RULE`, `REQ-PROVE`, `REQ-AFTER`, `REQ-CI`). Update it first when behaviour changes, and reference the IDs in test names, e.g.
+  `REQ-ASK`, `REQ-LLM`, `REQ-RULE`, `REQ-PROVE`, `REQ-AFTER`, `REQ-SITE`, `REQ-CI`). Update it first when behaviour changes, and reference the IDs in test names, e.g.
   `it("REQ-MEAS-007: rounds down")`.
 - `targets.yaml` lists the measured repos, their pinned commits and what is left out and why.
 - `results/` holds recorded measurements, proofs and the tests Claude wrote, and `cache/llm/` its
@@ -43,6 +43,7 @@ then writes the missing tests, and each one counts only if it is proven to catch
 - `npm run strengthen -- <target> --check` replays Claude's answers and proves every test again.
   Then `npm run measure -- <target> --after --check`. A changed prompt, source or pin misses the
   cache: label the PR `strengthen-live`. Cloud sessions can't run `claude -p` themselves.
+- `npm run site` builds the report page into `site/`.
 - Run the first four before every commit. CI runs them and measures every target again. Never merge
   with CI red or running.
 

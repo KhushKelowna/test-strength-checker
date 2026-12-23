@@ -15,7 +15,8 @@
     "validate": "tsx scripts/validate.ts",
     "target:setup": "tsx scripts/setup.ts",
     "measure": "tsx scripts/measure.ts",
-    "strengthen": "tsx scripts/strengthen.ts"
+    "strengthen": "tsx scripts/strengthen.ts",
+    "site": "tsx scripts/site.ts"
   },
   "dependencies": {
     "typescript": "6.0.3",

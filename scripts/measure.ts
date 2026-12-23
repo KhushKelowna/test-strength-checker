@@ -1,18 +1,18 @@
 /**
  * npm run measure -- <target> [--after] [--check]
  * Makes every breaking change in the target and records which ones its tests catch (REQ-MEAS).
+ * --latest measures whatever is checked out (target:setup --latest) and only compares the score.
  * --after adds the tests Claude wrote and proved first (REQ-AFTER).
  */
 import { existsSync } from "node:fs";
 import { cp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
-import { differences, formatScore, readReport, score, type Measurement } from "../src/lib/mutants.ts";
+import { ALLOWED_DROP, differences, formatScore, hasDropped, readReport, score, type Measurement } from "../src/lib/mutants.ts";
 import { checkAfter, ProofSchema } from "../src/lib/record.ts";
 import { findTarget, mutatePatterns, type Target } from "../src/lib/targets.ts";
-import { checkedOut, loadTargets, main, must, readMeasurement, resultsDir, writeJson } from "./io.ts";
+import { checkedOut, loadTargets, main, must, readMeasurement, resultsDir, targetDir, writeJson } from "./io.ts";
 
-async function measure(target: Target): Promise<Measurement> {
-  const dir = await checkedOut(target);
+async function measure(target: Target, dir: string): Promise<Measurement> {
   const config = join(dir, "stryker.checker.json");
   const report = join(dir, "reports", "checker-mutation.json");
   await writeFile(
@@ -40,9 +40,8 @@ async function measure(target: Target): Promise<Measurement> {
 }
 
 /** Adds the kept tests to the target's checkout while `work` runs, then takes them out again (REQ-AFTER-001). */
-async function withNewTests<T>(target: Target, work: () => Promise<T>): Promise<T> {
+async function withNewTests<T>(target: Target, dir: string, work: () => Promise<T>): Promise<T> {
   const tests = join(resultsDir(target.name), "tests");
-  const dir = await checkedOut(target);
   const added = existsSync(tests)
     ? (await readdir(tests, { recursive: true, withFileTypes: true })).filter((e) => e.isFile()).map((e) => relative(tests, join(e.parentPath, e.name)))
     : [];
@@ -56,10 +55,18 @@ async function withNewTests<T>(target: Target, work: () => Promise<T>): Promise<
 
 main(async () => {
   const target = findTarget(await loadTargets(), process.argv[2]);
+  if (process.argv.includes("--latest")) {
+    const recorded = await readMeasurement(join(resultsDir(target.name), "before.json"));
+    const newest = await measure(target, targetDir(target.name));
+    console.log(`${target.name}: ${formatScore(score(newest.totals))} caught now, ${formatScore(score(recorded.totals))} recorded`);
+    if (hasDropped(recorded, newest)) throw new Error(`The score fell by more than ${ALLOWED_DROP} points. New code may be missing tests.`);
+    return;
+  }
+  const dir = await checkedOut(target);
   const after = process.argv.includes("--after");
   const results = resultsDir(target.name);
   const path = join(results, after ? "after.json" : "before.json");
-  const fresh = after ? await withNewTests(target, () => measure(target)) : await measure(target);
+  const fresh = after ? await withNewTests(target, dir, () => measure(target, dir)) : await measure(target, dir);
   const { caught, slipped } = fresh.totals;
   console.log(`${target.name}${after ? " with the new tests" : ""}: ${formatScore(score(fresh.totals))} caught (${caught} of ${caught + slipped}, ${slipped} slipped by)`);
 

@@ -166,3 +166,14 @@ export function differences(recorded: Measurement, fresh: Measurement): string[]
   for (const m of recorded.slipped) if (!after.has(m.id)) out.push(`Now caught: ${describe(m)}`);
   return out;
 }
+
+/** Points (0 to 100) the newest score is allowed to fall before the weekly check fails (REQ-CI-004). */
+export const ALLOWED_DROP = 2;
+
+/** Whether a score fell by more than the allowed drop. Losing the score altogether counts as a fall. */
+export function hasDropped(recorded: Measurement, newest: Measurement): boolean {
+  const was = score(recorded.totals);
+  const is = score(newest.totals);
+  if (was === null) return false;
+  return is === null || (was - is) * 100 > ALLOWED_DROP + 1e-9;
+}

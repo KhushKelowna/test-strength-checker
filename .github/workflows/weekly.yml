@@ -1,0 +1,31 @@
+name: Weekly drift check
+
+# REQ-CI-004: measures the newest code of each repo with its own tests, without calling a model. It
+# fails when a score is more than 2 points below the recorded one, so weaker tests get noticed.
+on:
+  schedule:
+    - cron: "30 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [flaky-test-radar, quality-scorecard, qa-radar-mcp]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Set up the newest code
+        run: npm run target:setup -- ${{ matrix.target }} --latest
+      - name: Measure and compare the score
+        run: npm run measure -- ${{ matrix.target }} --latest
